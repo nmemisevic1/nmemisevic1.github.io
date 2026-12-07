@@ -43,6 +43,8 @@ const walker = document.getElementById('walker'), wimg = walker.firstElementChil
 world.insertAdjacentHTML('afterbegin', P.map(([x, y], i) =>
   `<img class="isl" id="isl${i}" src="assets/island-${i + 1}.webp" alt="" width="${ISL}" height="${ISL}" style="left:${x - ISL / 2}px;top:${y - ISL * .6}px;animation-delay:${-i * 1.3}s">`).join(''));
 const isl = P.map((_, i) => document.getElementById('isl' + i));
+world.insertAdjacentHTML('afterbegin', '<div id="isglow"></div>');
+const isglow = document.getElementById('isglow'), cloudsEl = sec.querySelector('.clouds');
 
 const NS = 'http://www.w3.org/2000/svg';
 const segs = [];
@@ -50,9 +52,11 @@ for (let i = 0; i < N - 1; i++) {
   const [x0, y0] = P[i], [x1, y1] = P[i + 1], mx = (x0 + x1) / 2;
   const d = `M${x0} ${y0}C${mx} ${y0 - 160},${mx} ${y1 + 160},${x1} ${y1}`;
   const a = document.createElementNS(NS, 'path'); a.setAttribute('d', d); a.setAttribute('class', 'dash'); road.appendChild(a);
+  const h = document.createElementNS(NS, 'path'); h.setAttribute('d', d); h.setAttribute('class', 'glow2'); road.appendChild(h);
   const b = document.createElementNS(NS, 'path'); b.setAttribute('d', d); b.setAttribute('class', 'glow'); road.appendChild(b);
-  const len = b.getTotalLength(); b.style.strokeDasharray = len; b.style.strokeDashoffset = len;
-  segs.push({ b, len });
+  const len = b.getTotalLength();
+  for (const e of [h, b]) { e.style.strokeDasharray = len; e.style.strokeDashoffset = len; }
+  segs.push({ b, h, len, off: -1 });
 }
 road.insertAdjacentHTML('beforeend', P.map(([x, y], i) => `<circle class="pad" id="pad${i}" cx="${x}" cy="${y}" r="22"/>`).join(''));
 const pads = P.map((_, i) => document.getElementById('pad' + i));
@@ -73,6 +77,7 @@ const fill = i => {
   [...dots.children].forEach((b, k) => b.classList.toggle('on', k === i));
   isl.forEach((n, k) => { n.classList.toggle('on', k === i); n.classList.toggle('done', k < i); });
   pads.forEach((n, k) => n.classList.toggle('on', k <= i));
+  isglow.style.transform = `translate(${P[i][0]}px,${P[i][1] - ISL * .12}px)`;
 };
 
 let cur = -1, cam = null, last = 0, was = null;
@@ -87,7 +92,10 @@ const frame = () => {
   const raw = window.__raw ?? Math.min(Math.max(-r.top / total, 0), 1) * (N - 1);
   const i = Math.min(Math.floor(raw), N - 2), f = raw - i;
   let g = Math.min(Math.max((f - .25) / .5, 0), 1); g = g * g * (3 - 2 * g);
-  segs.forEach((s, k) => s.b.style.strokeDashoffset = k < i ? 0 : k > i ? s.len : s.len * (1 - g));
+  segs.forEach((s, k) => {
+    const o = k < i ? 0 : k > i ? s.len : Math.round(s.len * (1 - g));
+    if (o !== s.off) { s.off = o; s.b.style.strokeDashoffset = o; s.h.style.strokeDashoffset = o; }   // only touch the DOM when it changes
+  });
   const p = segs[i].b.getPointAtLength(g * segs[i].len), q = segs[i].b.getPointAtLength(Math.min(g * segs[i].len + 4, segs[i].len));
   const flip = q.x < p.x - .5 ? -1 : 1;
   walker.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-96%)`;
@@ -101,7 +109,7 @@ const frame = () => {
   if (!cam || reduce) cam = { x: tx, y: ty, s: sc };
   else { cam.x += (tx - cam.x) * .12; cam.y += (ty - cam.y) * .12; cam.s += (sc - cam.s) * .12; }
   world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
-  document.documentElement.style.setProperty('--par', (raw / (N - 1)).toFixed(4));
+  cloudsEl.style.transform = `translate3d(${(-8 * raw / (N - 1)).toFixed(3)}%,0,0)`;   // parallax without restyling the whole page
   const a = g < .5 ? i : i + 1;
   if (a !== cur) { cur = a; fill(a); }
   const settled = Math.abs(tx - cam.x) < .3 && Math.abs(ty - cam.y) < .3;
@@ -154,7 +162,9 @@ if (API && !sessionStorage.getItem('v')) {
   });
 }
 
-/* animated starfield behind the whole page: three depth layers that twinkle and drift with scroll, plus the odd shooting star */
+/* animated starfield behind the whole page.
+   Stars are pre-rendered into three depth layers once; each frame only blits those layers (scroll parallax)
+   and redraws a handful of twinkling stars and the odd shooting star, at ~30fps. */
 {
   const cv = document.getElementById('stars'), cx = cv.getContext('2d');
   const tint = ['255,255,255', '255,255,255', '190,245,255', '255,200,245', '255,230,200'];
@@ -164,36 +174,44 @@ if (API && !sessionStorage.getItem('v')) {
     g.addColorStop(0, `rgba(${c},1)`); g.addColorStop(.18, `rgba(${c},.85)`); g.addColorStop(.45, `rgba(${c},.18)`); g.addColorStop(1, `rgba(${c},0)`);
     x.fillStyle = g; x.fillRect(0, 0, 32, 32); return s;
   };
-  const spr = tint.map(sprite);
-  let W, H, dpr, stars = [], shots = [], nextShot = 0;
+  const spr = tint.map(sprite), SPEED = [.04, .09, .15];
+  let W, H, dpr, layers = [], tw = [], shots = [], nextShot = 0, lastT = -1e9;
   const seed = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layers = SPEED.map(() => { const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr; const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return { c, x }; });
+    tw = [];
     const n = Math.round(Math.min(W * H / 2600, 650));
-    stars = Array.from({ length: n }, () => {
-      const z = Math.random() ** 2;                       // most stars far away and small
-      return { x: Math.random() * W, y: Math.random() * H, z, r: 1.2 + z * 5.5 + (Math.random() < .03 ? 5 : 0),
-        a: .35 + z * .55, tw: .6 + Math.random() * 2.2, ph: Math.random() * 6.3, c: spr[(Math.random() * spr.length) | 0] };
-    });
+    for (let k = 0; k < n; k++) {
+      const z = Math.random() ** 2, L = z < .33 ? 0 : z < .7 ? 1 : 2;
+      const st = { x: Math.random() * W, y: Math.random() * H, L, r: 1.2 + z * 5.5 + (Math.random() < .03 ? 5 : 0), a: .35 + z * .55,
+        sp: .6 + Math.random() * 2.2, ph: Math.random() * 6.3, c: spr[(Math.random() * spr.length) | 0] };
+      if (!reduce && Math.random() < .1) tw.push(st);
+      else { const x = layers[L].x; x.globalAlpha = st.a * .8; x.drawImage(st.c, st.x - st.r, st.y - st.r, st.r * 2, st.r * 2); }
+    }
+    lastT = -1e9;
   };
   const draw = t => {
-    cx.clearRect(0, 0, W, H);
+    cx.clearRect(0, 0, W, H); cx.globalAlpha = 1;
     const sy = scrollY;
-    for (const s of stars) {
-      const y = ((s.y - sy * (.03 + s.z * .12)) % H + H) % H;
-      const x = (s.x + t * .004 * (.2 + s.z)) % W;
-      cx.globalAlpha = s.a * (reduce ? 1 : .55 + .45 * Math.sin(t * .001 * s.tw + s.ph));
-      cx.drawImage(s.c, x - s.r, y - s.r, s.r * 2, s.r * 2);
+    layers.forEach((l, k) => {
+      const o = ((sy * SPEED[k]) % H + H) % H;
+      cx.drawImage(l.c, 0, -o, W, H); cx.drawImage(l.c, 0, H - o, W, H);
+    });
+    for (const s of tw) {
+      const y = ((s.y - sy * SPEED[s.L]) % H + H) % H;
+      cx.globalAlpha = s.a * (.5 + .5 * Math.sin(t * .001 * s.sp + s.ph));
+      cx.drawImage(s.c, s.x - s.r, y - s.r, s.r * 2, s.r * 2);
     }
     if (!reduce) {
       if (t > nextShot) {
         nextShot = t + 3500 + Math.random() * 6000;
         const a = Math.PI * (.12 + Math.random() * .16);
-        shots.push({ x: Math.random() * W * .8, y: Math.random() * H * .45, vx: Math.cos(a) * 0.9, vy: Math.sin(a) * 0.9, t0: t, life: 900 + Math.random() * 500 });
+        shots.push({ x: Math.random() * W * .8, y: Math.random() * H * .45, vx: Math.cos(a) * .9, vy: Math.sin(a) * .9, t0: t, life: 900 + Math.random() * 500 });
       }
       shots = shots.filter(s => t - s.t0 < s.life);
       for (const s of shots) {
-        const k = (t - s.t0) / s.life, d = (t - s.t0), hx = s.x + s.vx * d, hy = s.y + s.vy * d, L = 160;
+        const k = (t - s.t0) / s.life, d = t - s.t0, hx = s.x + s.vx * d, hy = s.y + s.vy * d, L = 160;
         const g = cx.createLinearGradient(hx, hy, hx - s.vx * L, hy - s.vy * L);
         g.addColorStop(0, 'rgba(220,250,255,.95)'); g.addColorStop(1, 'rgba(34,230,255,0)');
         cx.globalAlpha = Math.sin(Math.PI * k); cx.strokeStyle = g; cx.lineWidth = 2; cx.lineCap = 'round';
@@ -203,10 +221,73 @@ if (API && !sessionStorage.getItem('v')) {
     }
     cx.globalAlpha = 1;
   };
-  const loop = t => { draw(t); requestAnimationFrame(loop); };
+  let sy0 = -1;
+  const loop = t => {
+    // ~30fps for twinkles; redraw at once when the page scrolls so the parallax stays smooth
+    if (t - lastT > 33 || scrollY !== sy0) { lastT = t; sy0 = scrollY; draw(t); }
+    requestAnimationFrame(loop);
+  };
   seed();
   if (reduce) { draw(0); addEventListener('scroll', () => draw(0), { passive: true }); }
   else requestAnimationFrame(loop);
-  addEventListener('resize', () => { seed(); if (reduce) draw(0); });
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { seed(); if (reduce) draw(0); }, 150); });
+}
+
+/* clouds, drawn once per element at its exact size: overlapping puffs in three depth rows with lit tops,
+   colours drifting magenta -> violet -> blue -> cyan. Puffs run past both edges, so nothing is cut off,
+   and every element has its own seed, so no two bands repeat. Redrawn only when the element's width changes. */
+{
+  const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const PAL = [[255, 70, 210], [168, 85, 255], [70, 110, 255], [30, 200, 255]], NAVY = [16, 15, 46];
+  const mix = (a, b, f) => a.map((v, k) => Math.round(v + (b[k] - v) * f));
+  const pal = u => { u = Math.min(Math.max(u, 0), 1) * (PAL.length - 1); const i = Math.min(u | 0, PAL.length - 2); return mix(PAL[i], PAL[i + 1], u - i); };
+  const css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  /* one row = the union of many puffs, shaded as a single shape (so no circle outlines show) */
+  const row = (w, h, r, hue, o) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;   // drawn in device px by caller's scale
+    const x = c.getContext('2d'); x.scale(o.d, o.d);
+    const W = w / o.d, H = h / o.d, base = H * o.y;
+    x.fillStyle = '#fff'; x.fillRect(-2, base, W + 4, H);
+    let px = -H * .3;
+    while (px < W + H * .3) {
+      const big = r() < .28, rad = H * o.s * (big ? 1.15 + r() * .5 : .55 + r() * .45);
+      const cy = base - (big ? rad * .25 : 0) + (r() - .5) * H * .05;
+      x.beginPath(); x.arc(px, cy, rad, 0, 6.2832); x.fill();
+      if (big && r() < .6) { const rr = rad * (.45 + r() * .2); x.beginPath(); x.arc(px + (r() - .5) * rad * .8, cy - rad * .55, rr, 0, 6.2832); x.fill(); }   // a small puff riding on top
+      px += rad * (.95 + r() * .55);
+    }
+    // colour across the row
+    x.globalCompositeOperation = 'source-in';
+    const gh = x.createLinearGradient(0, 0, W, 0);
+    for (let k = 0; k <= 12; k++) gh.addColorStop(k / 12, css(mix(pal(hue(k / 12 * W)), NAVY, o.dim)));
+    x.fillStyle = gh; x.fillRect(0, 0, W, H);
+    // light from above, darker toward the base
+    x.globalCompositeOperation = 'source-atop';
+    const top = base - H * o.s * 1.6;
+    const gv = x.createLinearGradient(0, top, 0, H);
+    gv.addColorStop(0, 'rgba(255,255,255,.38)'); gv.addColorStop(.22, 'rgba(255,255,255,.08)');
+    gv.addColorStop(.5, 'rgba(16,15,46,.15)'); gv.addColorStop(1, 'rgba(16,15,46,.92)');
+    x.fillStyle = gv; x.fillRect(0, 0, W, H);
+    return c;
+  };
+  const paint = (el, cv, seed) => {
+    const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
+    const d = Math.min(devicePixelRatio || 1, 2); cv.width = w * d; cv.height = h * d;
+    const x = cv.getContext('2d');
+    const r = rng(seed * 9973), ph = r() * 6.28, ph2 = r() * 6.28;
+    const hue = px => .5 + .5 * Math.sin(px / w * 4.4 + ph + .9 * Math.sin(px / w * 9 + ph2));   // smooth colour drift, different per band
+    const rows = [{ y: .5, s: .2, dim: .48, glow: .45 }, { y: .74, s: .17, dim: .05, glow: .35 }];
+    for (const o of rows) {
+      const c = row(w * d, h * d, r, hue, { ...o, d });
+      x.shadowColor = css(pal(hue(w * .5)), o.glow); x.shadowBlur = h * d * .06;
+      x.drawImage(c, 0, 0);
+    }
+  };
+  document.querySelectorAll('[data-clouds]').forEach(el => {
+    const cv = document.createElement('canvas'), seed = +el.dataset.clouds || 1; el.appendChild(cv);
+    let lw = 0, t;
+    const go = () => { if (el.clientWidth !== lw) { lw = el.clientWidth; paint(el, cv, seed); } };
+    go(); new ResizeObserver(() => { clearTimeout(t); t = setTimeout(go, 120); }).observe(el);
+  });
 }
 }

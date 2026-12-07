@@ -11,7 +11,7 @@
    PICTURE: imagegen 3D avatar at his desk in a glass frame; 6 landmark islands on a glowing path.
    COLOUR and TYPE: deep navy, cyan #22e6ff, magenta #ff2bd6, warm orange; Outfit + Inter.
    LAYOUT: glass nav → hero (text left, avatar right, islands peeking) → sticky world → projects → contact. */
-:root{color-scheme:dark;--bg:#0a0b24;--ink:#f2f3ff;--mute:#aab0d6;--cy:#22e6ff;--mg:#ff2bd6;--glass:rgba(22,24,62,.55);--edge:rgba(150,170,255,.22);--par:0}
+:root{color-scheme:dark;--bg:#0a0b24;--ink:#f2f3ff;--mute:#aab0d6;--cy:#22e6ff;--mg:#ff2bd6;--glass:rgba(22,24,62,.55);--edge:rgba(150,170,255,.22)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 html{background:var(--bg)}
@@ -19,7 +19,9 @@ body{margin:0;background:transparent;color:var(--ink);font:16px/1.6 Inter,system
 h1,h2,h3{font-family:Outfit,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 a{color:inherit}img{display:block;max-width:100%;height:auto}
-.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-radius:22px}
+.glass{background:linear-gradient(160deg,rgba(30,32,82,.9),rgba(16,17,50,.9));border:1px solid var(--edge);border-radius:22px}
+/* clouds are drawn in code per element (site.js): no image edges, no repeats */
+[data-clouds]{pointer-events:none}[data-clouds] canvas{position:absolute;inset:0;width:100%;height:100%}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;font:600 17px Outfit,sans-serif;text-decoration:none;border:1.5px solid #ffffff55;transition:transform .2s,box-shadow .2s}
 .btn.p{background:linear-gradient(90deg,var(--cy),var(--mg));border:0;color:#fff;box-shadow:0 0 30px #22e6ff55,0 0 50px #ff2bd633}
 .btn:hover{transform:translateY(-2px)}.btn.p:hover{box-shadow:0 0 40px #22e6ff88,0 0 70px #ff2bd655}
@@ -45,11 +47,7 @@ nav a:hover{border-color:var(--cy)}
 /* island bases dissolve softly into the cloud band (box extends 40% above the peek so the mask never cuts the tops) */
 .isles{position:absolute;inset:-40% 0 0;-webkit-mask:linear-gradient(to top,transparent 20%,#000 40%);mask:linear-gradient(to top,transparent 20%,#000 40%)}
 .peek img{position:absolute;bottom:-8%;width:clamp(170px,22vw,320px);animation:bob 6s ease-in-out infinite}
-.peek .c{position:absolute;inset:auto 0 0;height:75%;-webkit-mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);mask:linear-gradient(transparent,#000 35%,#000 70%,transparent)}
-/* base clouds, plus a mirrored patch that fills the gap in the middle of the image; its sides fade so no seam shows */
-.c i{position:absolute;inset:0}
-.c .cb{background:url(assets/clouds.webp) center 70%/cover no-repeat}
-.c .cm{left:22%;right:22%;top:12%;background:url(assets/clouds.webp) 0 75%/180% auto no-repeat;transform:scaleX(-1);-webkit-mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
+.peek .c{position:absolute;inset:auto 0 0;height:75%;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
 .cue{position:absolute;z-index:3;left:50%;top:6px;transform:translateX(-50%);font:500 17px Outfit;color:#e6e8ff;text-align:center}
 .cue:after{content:"";display:block;width:14px;height:14px;margin:6px auto 0;border:solid var(--cy);border-width:0 3px 3px 0;transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{translate:0 5px}}
@@ -58,23 +56,26 @@ nav a:hover{border-color:var(--cy)}
 /* journey */
 #journey{position:relative;height:calc(6 * 120vh)}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(50% 40% at 70% 30%,#3a1f7a33,transparent),radial-gradient(40% 35% at 20% 70%,#12407033,transparent)}
-.clouds{position:absolute;inset:auto -10% -6% -10%;height:42%;background:url(assets/clouds.webp) center bottom/cover no-repeat;z-index:2;pointer-events:none;transform:translateX(calc(var(--par) * -8%));-webkit-mask:linear-gradient(transparent,#000 45%,#000 80%,transparent);mask:linear-gradient(transparent,#000 45%,#000 80%,transparent)}
+.clouds{position:absolute;inset:auto -10% -4% -10%;height:40%;z-index:2;will-change:transform;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
 #world{position:absolute;left:0;top:0;width:3400px;height:2100px;transform-origin:0 0;will-change:transform;z-index:1}
-.isl{position:absolute;max-width:none;filter:drop-shadow(0 30px 40px #0008);transition:filter .5s,scale .5s;animation:bob 7s ease-in-out infinite}
-.isl.on{filter:drop-shadow(0 0 40px #22e6ff99) drop-shadow(0 30px 40px #0008) brightness(1.1);scale:1.06}
-.isl:not(.on):not(.done){filter:drop-shadow(0 30px 40px #0008) saturate(.75) brightness(.8)}
-#road{position:absolute;inset:0;width:3400px;height:2100px;overflow:visible;pointer-events:none}
+.isl{position:absolute;max-width:none;will-change:transform;transition:opacity .5s,scale .5s;animation:bob 7s ease-in-out infinite}
+.isl.on{scale:1.06}
+.isl:not(.on):not(.done){opacity:.72}
+/* soft glow behind the active island (replaces per-frame drop-shadow filters) */
+#isglow{position:absolute;left:-380px;top:-380px;width:760px;height:760px;border-radius:50%;background:radial-gradient(closest-side,#22e6ff3a,#ff2bd618 55%,transparent);transition:transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#road{position:absolute;inset:0;width:3400px;height:2100px;overflow:visible;pointer-events:none;will-change:transform}
 .dash{fill:none;stroke:#e8f6ff;stroke-opacity:.55;stroke-width:9;stroke-linecap:round;stroke-dasharray:2 24}
-.glow{fill:none;stroke:var(--cy);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 10px var(--cy))}
+.glow{fill:none;stroke:var(--cy);stroke-width:9;stroke-linecap:round}
+.glow2{fill:none;stroke:var(--cy);stroke-opacity:.22;stroke-width:28;stroke-linecap:round}
 .pad{fill:#0a0b24;stroke:#ffffff88;stroke-width:6;transition:.4s}
-.pad.on{stroke:var(--cy);fill:#22e6ff44;filter:drop-shadow(0 0 12px var(--cy))}
+.pad.on{stroke:var(--cy);fill:#22e6ff44;stroke-width:8}
 #walker{position:absolute;left:0;top:0;z-index:5;will-change:transform}
 /* the img carries flip + jump so squash/stretch pivots on the feet */
-#walker img{height:230px;width:auto;max-width:none;transform-origin:50% 96%;filter:drop-shadow(0 12px 10px #0009)}
+#walker img{height:230px;width:auto;max-width:none;transform-origin:50% 96%}
 #walker .moving{animation:step .45s ease-in-out infinite}
 #walker .idle{animation:hop 3.2s ease-in-out 1.4s infinite}
 #walker .jump{animation:jump .8s cubic-bezier(.3,.7,.4,1)}
-@keyframes step{50%{margin-top:-8px}}
+@keyframes step{50%{translate:0 -8px}}
 /* landing: crouch, leap, squash on touchdown, settle */
 @keyframes jump{0%{translate:0 0;scale:1}14%{translate:0 0;scale:1.08 .88}42%{translate:0 -120px;scale:.94 1.08}70%{translate:0 0;scale:1.1 .86}84%{translate:0 -14px;scale:.98 1.03}100%{translate:0 0;scale:1}}
 /* parked: a small happy hop now and then */
@@ -126,7 +127,7 @@ nav a:hover{border-color:var(--cy)}
 .pt{padding:18px 20px 8px}.pt h3{font-size:22px;margin-bottom:6px}.pt p{color:var(--mute);font-size:15px;margin:0 0 12px}
 .contact{text-align:center;overflow:hidden;min-height:80svh;display:grid;align-items:center}
 .contact:before{content:"";position:absolute;inset:0;background:radial-gradient(45% 50% at 50% 40%,#3a1f7a44,transparent)}
-.contact:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:url(assets/clouds.webp) center bottom/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 50%,#000 85%,transparent);mask:linear-gradient(transparent,#000 50%,#000 85%,transparent)}
+.ccl{position:absolute;inset:auto 0 0;height:42%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
 .contact .wrap{position:relative;z-index:2}.contact .cta{justify-content:center}.contact .lead{margin-inline:auto}
 #msg{max-width:640px;margin:0 auto 34px;padding:22px;text-align:left;display:grid;gap:14px}
 #msg .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -172,7 +173,7 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
       <img src="assets/island-3.webp" alt="" style="left:40%;bottom:-6%;animation-delay:-3s">
       <img src="assets/island-6.webp" alt="" style="right:2%;bottom:6%;animation-delay:-2s">
     </div>
-    <div class="c"><i class="cb"></i><i class="cm"></i></div>
+    <div class="c" data-clouds="11"></div>
     <a class="cue" href="#journey" style="pointer-events:auto;text-decoration:none">Scroll to explore</a>
   </div>
 </header>
@@ -183,7 +184,7 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
       <svg id="road" viewBox="0 0 3400 2100"></svg>
       <div id="walker"><img src="assets/walker.webp" alt="" width="400" height="600"></div>
     </div>
-    <div class="clouds" aria-hidden="true"></div>
+    <div class="clouds" data-clouds="27" aria-hidden="true"></div>
     <article id="card" class="glass" aria-live="polite"></article>
     <div id="dots"></div>
   </div>
@@ -194,6 +195,7 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
 </section>
 
 <section class="band contact" id="contact">
+  <div class="ccl" data-clouds="5" aria-hidden="true"></div>
   <div class="wrap"><h2>Let's build something</h2><p class="lead">Open to AI/ML roles and projects.</p>
   <form id="msg" class="glass" novalidate>
     <div class="row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
