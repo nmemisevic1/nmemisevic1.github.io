@@ -14,7 +14,7 @@ const S = {
       tech: ['C++', 'Computer vision', 'Linux', 'Jetson'], logo: 'lumitic', link: ['lumitic.com', 'https://lumitic.com/'] },
     { when: 'Jan 2022 – Jun 2024', org: 'Gate21', role: 'Senior Software Engineer · Sarajevo',
       pts: ['Core developer of Maestro Characters, a character-creation tool for Unreal Engine used in production on Gothic Remake and Alone in the Dark.', 'Built its real-time 3D texture-editing engine in C++/Qt with CUDA-accelerated brush, select and Bezier tools.', 'Wrote Maya and Unreal animation plugins, and data pipelines that cut data-prep time by about 60%.'],
-      tech: ['C++', 'Qt', 'CUDA', 'Unreal', 'Python'], mono: 'G21', link: ['maestrocharacters.com', 'https://maestrocharacters.com/'] },
+      tech: ['C++', 'Qt', 'CUDA', 'Unreal', 'Python'], logo: 'gate21', link: ['maestrocharacters.com', 'https://maestrocharacters.com/'] },
     { when: 'Jun – Nov 2024', org: 'Freelance', role: 'AI Engineer',
       pts: ['Built a React app with LLM agents that parses SBC documents into structured data, deployed on-premise for the client.', 'Replaced UI filters with LLM conversational search that turns natural language into MongoDB queries.', 'Built an AI video pipeline with LLM-written scripts and TTS voiceover.'],
       tech: ['LLMs', 'React', 'MongoDB', 'TTS'], logo: 'verrin' },
