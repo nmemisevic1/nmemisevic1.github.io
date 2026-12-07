@@ -39,9 +39,9 @@ const ISL = 620;
 const world = document.getElementById('world'), road = document.getElementById('road');
 const sec = document.getElementById('journey'), card = document.getElementById('card'), dots = document.getElementById('dots');
 const walker = document.getElementById('walker'), wimg = walker.firstElementChild;
-const drop = document.getElementById('drop'), heroPic = document.getElementById('frame');
+const drop = document.getElementById('drop'), heroCl = document.querySelector('.peek .c');
 let away = null;
-/* between the hero and the journey the avatar falls from the hero picture onto the first island */
+/* between the hero and the journey the avatar pops up out of the hero clouds and falls onto the first island */
 const fall = r => {
   const now = r.top > 1;
   if (away === true && !now && !reduce) land(0);
@@ -49,14 +49,17 @@ const fall = r => {
   walker.style.opacity = now && !reduce ? 0 : '';
   const t = Math.min(Math.max(1 - r.top / innerHeight, 0), 1);
   if (!now || reduce || t <= 0) { drop.style.opacity = 0; return; }
-  const a = heroPic.getBoundingClientRect(), b = walker.getBoundingClientRect();
+  const a = heroCl.getBoundingClientRect(), b = walker.getBoundingClientRect();
   const e = t * t * (3 - 2 * t), g = t * t;               // sideways: smooth; down: accelerating like a fall
-  const w0 = b.width * .55, h0 = b.height * .55;
-  const x0 = a.left + a.width * .5 - w0 / 2, y0 = a.top + a.height * .25 - h0 / 2;
+  const w0 = b.width * .7, h0 = b.height * .7;
+  const x0 = a.left + a.width * .5 - w0 / 2, y0 = a.top + a.height * .55 - h0 * .4;   // starts half-buried in the hero clouds
   const w = w0 + (b.width - w0) * e, h = h0 + (b.height - h0) * e;
-  const x = x0 + (b.left - x0) * e, y = y0 + (b.top - y0) * g - Math.sin(Math.PI * Math.min(t * 1.6, 1)) * 70;   // a small hop off the desk first
-  drop.style.opacity = 1;
+  const pop = Math.sin(Math.PI * Math.min(t * 1.8, 1)) * Math.min(innerHeight * .28, 220);   // pops up out of the clouds first
+  const x = x0 + (b.left - x0) * e, y = y0 + (b.top - y0) * g - pop;
+  drop.style.opacity = Math.min(t * 12, 1);
   drop.style.width = w + 'px'; drop.style.height = h + 'px';
+  const cut = t < .5 ? Math.max(0, y + h - (a.top + a.height * .55)) : 0;   // while rising, the part below the cloud line stays hidden
+  drop.style.clipPath = cut ? `inset(0 0 ${Math.min(cut, h)}px 0)` : '';
   drop.style.transform = `translate(${x}px,${y}px) rotate(${(Math.sin(t * Math.PI * 3) * 14 * (1 - t)).toFixed(2)}deg)`;
 };
 
