@@ -84,16 +84,23 @@ nav a:hover{border-color:var(--cy)}
 @keyframes hop{0%,78%,100%{translate:0 0;scale:1}83%{translate:0 0;scale:1.05 .93}90%{translate:0 -38px;scale:.97 1.04}96%{translate:0 0;scale:1.04 .95}}
 .pad.land{animation:ring .8s ease-out}
 @keyframes ring{40%{stroke-width:14;r:40px}}
-#card{position:absolute;z-index:4;left:max(3vw,14px);top:50%;transform:translateY(-48%);width:min(430px,calc(100% - 28px));padding:22px;max-height:calc(100svh - 130px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#22e6ff66 transparent;box-shadow:0 0 0 1px #22e6ff33,0 0 40px #ff2bd622}
+#card{position:absolute;z-index:4;left:max(3vw,14px);top:50%;transform:translateY(-48%);width:min(430px,calc(100% - 28px));--cp:22px;padding:var(--cp);max-height:calc(100svh - 130px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#22e6ff66 transparent;box-shadow:0 0 0 1px #22e6ff33,0 0 40px #ff2bd622}
 #card.in{animation:cin .5s cubic-bezier(.2,.8,.2,1)}
 #card{transition:opacity .35s,visibility .35s}#card.away{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes cin{from{opacity:0;translate:-24px 0}}
-.ch{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.mini{width:84px;height:84px;border-radius:18px;object-fit:cover;flex:none;border:2px solid #22e6ff66}
+.ch{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.mini{width:64px;height:64px;border-radius:18px;object-fit:cover;flex:none;border:2px solid #22e6ff66}
 .mono{display:grid;place-items:center;background:linear-gradient(135deg,#1b1f5a,#12143a);font:700 26px Outfit;color:#fff;letter-spacing:.02em}
 #card h3{font-size:clamp(24px,2.4vw,32px)}
 .when{color:#dfe3ff;font-size:15px;margin:4px 0 6px}
 .role{display:inline-block;font:600 14px Outfit;padding:3px 12px;border-radius:999px;border:1.5px solid var(--cy);color:#dffaff;box-shadow:0 0 12px #22e6ff44}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:16px}
+.tags .role{margin-right:4px}
+.sk{font:600 11.5px Outfit;letter-spacing:.02em;padding:3px 8px;border-radius:6px;border:1px solid #ff2bd699;color:#ffe3f8;background:#ff2bd614}
+.cb{position:relative;isolation:isolate;margin:0 calc(-1*var(--cp)) calc(-1*var(--cp));padding:18px var(--cp) var(--cp);min-height:220px;border-top:1px solid #22e6ff33}
+.cbg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.85}
+.cb:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,13,40,.72),rgba(12,13,40,.86) 55%,rgba(10,11,34,.94));}
+.cb .pts{text-shadow:0 1px 3px #000c}
 .thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:14px;background:#141640}
 .pts{margin:0 0 14px;padding:0;list-style:none;font-size:15px}
 .pts li{position:relative;padding-left:20px;margin-bottom:7px}.pts li:before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
@@ -148,8 +155,8 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
   .hero .in{grid-template-columns:1fr}
   /* phones: no navbar; job card on top, the map (and page scrolling) in the bottom part */
   nav{display:none}html{scroll-padding-top:0}.hero{padding-top:36px}
-  #card{top:12px;bottom:auto;left:12px;width:calc(100% - 24px);transform:none;max-height:46svh;padding:14px 16px}
-  .ch{margin-bottom:10px}.mini{width:56px;height:56px}.thumb{max-height:96px;margin-bottom:10px}
+  #card{top:12px;bottom:auto;left:12px;width:calc(100% - 24px);transform:none;max-height:46svh;padding:14px var(--cp) var(--cp)}
+  #card{--cp:16px}.ch{margin-bottom:10px}.mini{width:48px;height:48px;border-radius:12px}.tags{margin-bottom:12px}.cb{min-height:160px;padding-top:14px}
   #dots{top:auto;bottom:14px;right:50%;transform:translateX(50%);flex-direction:row;gap:6px}#dots button{width:40px;height:40px}
   #walker img{height:180px}
 }
