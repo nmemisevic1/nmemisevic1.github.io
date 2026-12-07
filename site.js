@@ -71,10 +71,9 @@ const fill = i => {
     : `<span class="mini mono" aria-hidden="true">${esc(s.mono || s.org[0])}</span>`;
   card.innerHTML = `<div class="cw"><img class="cbg" src="assets/job-${i + 1}.webp" alt="" width="960" height="540">
     <div class="hd"><div class="hl"><div class="ch">${mark}<div><h3>${esc(s.org)}</h3><div class="when">${esc(s.when)}</div></div></div>
-      <span class="role">${esc(s.role)}</span></div>
+      <span class="role">${esc(s.role)}</span>${s.link ? `<a class="lnk" href="${esc(s.link[1])}" target="_blank" rel="noopener">${esc(s.link[0])} ↗</a>` : ''}</div>
       <ul class="skb" aria-label="Skills">${s.tech.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
-    <div class="cb"><ul class="pts">${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-    ${s.link ? `<a class="lnk" href="${esc(s.link[1])}" target="_blank" rel="noopener">${esc(s.link[0])} ↗</a>` : ''}</div></div>`;
+    <div class="cb"><ul class="pts">${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div></div>`;
   card.scrollTop = 0;   // every job starts reading from the top
   card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
   [...dots.children].forEach((b, k) => b.classList.toggle('on', k === i));
