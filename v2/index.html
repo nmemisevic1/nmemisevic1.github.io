@@ -43,7 +43,11 @@ nav a:hover{border-color:var(--cy)}
 /* island bases dissolve softly into the cloud band (box extends 40% above the peek so the mask never cuts the tops) */
 .isles{position:absolute;inset:-40% 0 0;-webkit-mask:linear-gradient(to top,transparent 20%,#000 40%);mask:linear-gradient(to top,transparent 20%,#000 40%)}
 .peek img{position:absolute;bottom:-8%;width:clamp(170px,22vw,320px);animation:bob 6s ease-in-out infinite}
-.peek .c{position:absolute;inset:auto 0 0;height:75%;background:url(assets/clouds.webp) center 70%/cover no-repeat,url(assets/clouds.webp) -25% 75%/60% auto repeat-x;-webkit-mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);mask:linear-gradient(transparent,#000 35%,#000 70%,transparent)}
+.peek .c{position:absolute;inset:auto 0 0;height:75%;-webkit-mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);mask:linear-gradient(transparent,#000 35%,#000 70%,transparent)}
+/* base clouds, plus a mirrored patch that fills the gap in the middle of the image; its sides fade so no seam shows */
+.c i{position:absolute;inset:0}
+.c .cb{background:url(assets/clouds.webp) center 70%/cover no-repeat}
+.c .cm{left:22%;right:22%;top:12%;background:url(assets/clouds.webp) 0 75%/180% auto no-repeat;transform:scaleX(-1);-webkit-mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
 .cue{position:absolute;z-index:3;left:50%;top:6px;transform:translateX(-50%);font:500 17px Outfit;color:#e6e8ff;text-align:center}
 .cue:after{content:"";display:block;width:14px;height:14px;margin:6px auto 0;border:solid var(--cy);border-width:0 3px 3px 0;transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{translate:0 5px}}
@@ -140,7 +144,7 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
       <img src="assets/island-3.webp" alt="" style="left:40%;bottom:-6%;animation-delay:-3s">
       <img src="assets/island-6.webp" alt="" style="right:2%;bottom:6%;animation-delay:-2s">
     </div>
-    <div class="c"></div>
+    <div class="c"><i class="cb"></i><i class="cm"></i></div>
     <a class="cue" href="#journey" style="pointer-events:auto;text-decoration:none">Scroll to explore</a>
   </div>
 </header>
