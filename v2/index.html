@@ -111,6 +111,16 @@ nav a:hover{border-color:var(--cy)}
 .contact:before{content:"";position:absolute;inset:0;background:radial-gradient(45% 50% at 50% 40%,#3a1f7a44,transparent)}
 .contact:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:url(assets/clouds.webp) center bottom/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 50%,#000 85%,transparent);mask:linear-gradient(transparent,#000 50%,#000 85%,transparent)}
 .contact .wrap{position:relative;z-index:2}.contact .cta{justify-content:center}.contact .lead{margin-inline:auto}
+#msg{max-width:640px;margin:0 auto 34px;padding:22px;text-align:left;display:grid;gap:14px}
+#msg .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#msg label{display:grid;gap:6px;font:600 14px Outfit;color:#dfe3ff}
+#msg input,#msg textarea{font:16px Inter,sans-serif;color:var(--ink);background:#0a0b24aa;border:1.5px solid var(--edge);border-radius:12px;padding:11px 14px;resize:vertical}
+#msg input:focus,#msg textarea:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px #22e6ff33}
+#msg .hp{position:absolute;left:-9999px}
+#msg .send{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#msg button{cursor:pointer}#msg button:disabled{opacity:.6;cursor:wait}
+#msgst{font-size:15px;color:var(--mute)}#msgst.ok{color:var(--cy)}#msgst.err{color:#ff7ab8}
+@media(max-width:600px){#msg .row{grid-template-columns:1fr}}
 footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--edge)}
 
 @media(max-width:900px){
@@ -167,9 +177,16 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
 
 <section class="band contact" id="contact">
   <div class="wrap"><h2>Let's build something</h2><p class="lead">Open to AI/ML roles and projects.</p>
-  <div class="cta"><a class="btn p" href="https://www.linkedin.com/in/nedim-memisevic/">LinkedIn</a><a class="btn" href="https://github.com/nmemisevic1">GitHub</a><a class="btn" href="Nedim_Memisevic_Resume.pdf">Download CV</a></div></div>
+  <form id="msg" class="glass" novalidate>
+    <div class="row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label></div>
+    <label>Message<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="send"><button class="btn p" type="submit">Send message</button><span id="msgst" role="status" aria-live="polite"></span></div>
+  </form>
+  <div class="cta"><a class="btn" href="https://www.linkedin.com/in/nedim-memisevic/">LinkedIn</a><a class="btn" href="https://github.com/nmemisevic1">GitHub</a><a class="btn" href="Nedim_Memisevic_Resume.pdf">Download CV</a></div></div>
 </section>
-<footer><span>© 2026 Nedim Memišević</span><span>Art generated with imagegen</span></footer>
+<footer><span>© 2026 Nedim Memišević</span><span>Visits are logged by approximate city only, no IP addresses are stored · Art generated with imagegen</span></footer>
 <script src="site.js"></script>
 </body>
 </html>

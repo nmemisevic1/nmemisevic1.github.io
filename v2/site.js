@@ -1,4 +1,6 @@
 {
+/* Cloudflare Worker that relays to Slack (see /worker). Empty = form shows a fallback, visits aren't logged. */
+const API = '';
 const S = {
   stages: [
     { when: '2016 – 2020', org: 'Faculty of Electrical Engineering', role: 'BSc, Computer Science · Sarajevo',
@@ -118,6 +120,31 @@ if (!reduce && matchMedia('(pointer:fine)').matches) addEventListener('pointermo
   const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
   fr.style.transform = `perspective(1200px) rotateY(${x * -6}deg) rotateX(${y * 5}deg)`;
 });
+
+/* visit ping (once per browser session) + contact form, both go through the worker */
+if (API && !sessionStorage.getItem('v')) {
+  sessionStorage.setItem('v', 1);
+  fetch(API + '/visit', { method: 'POST', keepalive: true, headers: { 'content-type': 'text/plain' },
+    body: JSON.stringify({ path: location.pathname + location.hash, ref: document.referrer }) }).catch(() => {});
+}
+{
+  const f = document.getElementById('msg'), st = document.getElementById('msgst'), btn = f.querySelector('button');
+  const say = (t, c = '') => { st.textContent = t; st.className = c; };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (!d.name.trim() || !d.message.trim() || !f.email.checkValidity() || !d.email.trim()) return say('Please fill in your name, a valid email and a message.', 'err');
+    if (!API) return say('The form is not connected yet. Please reach me on LinkedIn.', 'err');
+    btn.disabled = true; say('Sending…');
+    try {
+      const r = await fetch(API + '/contact', { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error);
+      f.reset(); say('Thanks! Your message is on its way. I’ll get back to you soon.', 'ok');
+    } catch (err) { say(err.message || 'Could not send right now. Please try LinkedIn instead.', 'err'); }
+    btn.disabled = false;
+  });
+}
 
 /* animated starfield behind the whole page: three depth layers that twinkle and drift with scroll, plus the odd shooting star */
 {
