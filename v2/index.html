@@ -14,8 +14,10 @@
 :root{color-scheme:dark;--bg:#0a0b24;--ink:#f2f3ff;--mute:#aab0d6;--cy:#22e6ff;--mg:#ff2bd6;--glass:rgba(22,24,62,.55);--edge:rgba(150,170,255,.22);--par:0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 a{color:inherit}img{display:block;max-width:100%;height:auto}
 .glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-radius:22px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;font:600 17px Outfit,sans-serif;text-decoration:none;border:1.5px solid #ffffff55;transition:transform .2s,box-shadow .2s}
@@ -30,16 +32,18 @@ nav a{text-decoration:none;font:500 17px Outfit;padding:10px 0;border-bottom:3px
 nav a:hover{border-color:var(--cy)}
 
 /* hero */
-.hero{position:relative;min-height:100svh;padding:120px max(4vw,16px) 0;overflow:hidden;background:radial-gradient(60% 50% at 75% 35%,#2a1f6a88,transparent),radial-gradient(40% 40% at 10% 20%,#16307055,transparent)}
-.hero .in{position:relative;z-index:2;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero{position:relative;min-height:100svh;padding:120px max(4vw,16px) 0;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(60% 50% at 75% 35%,#2a1f6a88,transparent),radial-gradient(40% 40% at 10% 20%,#16307055,transparent)}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(46px,6.4vw,92px);letter-spacing:-.01em}
 .ttl{font:600 clamp(19px,2.1vw,28px) Outfit;color:var(--cy);margin:10px 0 14px}
 .hero p{color:#cfd3f2;font-size:18px;max-width:40ch;margin:0 0 30px}
 #frame{position:relative;border-radius:28px;padding:4px;background:linear-gradient(135deg,var(--mg),#7a5cff 45%,var(--cy));box-shadow:0 0 40px #ff2bd655,0 0 70px #22e6ff33;transition:transform .3s ease-out}
 #frame img{border-radius:24px;width:100%;aspect-ratio:3/2;object-fit:cover}
-.peek{position:relative;height:clamp(190px,24vw,320px);margin:clamp(10px,3vw,40px) calc(-1*max(4vw,16px)) 0;pointer-events:none}
+.peek{position:relative;flex:none;height:clamp(230px,28vw,380px);margin:auto calc(-1*max(4vw,16px)) 0;padding-top:clamp(10px,3vw,40px);pointer-events:none}
+/* islands are clipped well inside the opaque part of the cloud band, so nothing pokes out underneath */
+.isles{position:absolute;inset:0;clip-path:inset(-60% -10% 30% -10%)}
 .peek img{position:absolute;bottom:-8%;width:clamp(170px,22vw,320px);animation:bob 6s ease-in-out infinite}
-.peek .c{position:absolute;inset:auto 0 -10px;height:60%;background:url(assets/clouds.webp) center bottom/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 55%);mask:linear-gradient(transparent,#000 55%);}
+.peek .c{position:absolute;inset:auto 0 0;height:75%;background:url(assets/clouds.webp) center 70%/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);mask:linear-gradient(transparent,#000 35%,#000 70%,transparent)}
 .cue{position:absolute;z-index:3;left:50%;top:6px;transform:translateX(-50%);font:500 17px Outfit;color:#e6e8ff;text-align:center}
 .cue:after{content:"";display:block;width:14px;height:14px;margin:6px auto 0;border:solid var(--cy);border-width:0 3px 3px 0;transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{translate:0 5px}}
@@ -47,9 +51,8 @@ nav a:hover{border-color:var(--cy)}
 
 /* journey */
 #journey{position:relative;height:calc(6 * 120vh)}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0a0b24}
-.sky{position:absolute;inset:-6%;background:url(assets/sky.webp) center/cover no-repeat;transform:translateY(calc(var(--par) * -4%))}
-.clouds{position:absolute;inset:auto -10% -6% -10%;height:42%;background:url(assets/clouds.webp) center bottom/cover no-repeat;z-index:2;pointer-events:none;transform:translateX(calc(var(--par) * -8%));-webkit-mask:linear-gradient(transparent,#000 55%);mask:linear-gradient(transparent,#000 55%);}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(50% 40% at 70% 30%,#3a1f7a33,transparent),radial-gradient(40% 35% at 20% 70%,#12407033,transparent)}
+.clouds{position:absolute;inset:auto -10% -6% -10%;height:42%;background:url(assets/clouds.webp) center bottom/cover no-repeat;z-index:2;pointer-events:none;transform:translateX(calc(var(--par) * -8%));-webkit-mask:linear-gradient(transparent,#000 45%,#000 80%,transparent);mask:linear-gradient(transparent,#000 45%,#000 80%,transparent)}
 #world{position:absolute;left:0;top:0;width:3400px;height:2100px;transform-origin:0 0;will-change:transform;z-index:1}
 .isl{position:absolute;max-width:none;filter:drop-shadow(0 30px 40px #0008);transition:filter .5s,scale .5s;animation:bob 7s ease-in-out infinite}
 .isl.on{filter:drop-shadow(0 0 40px #22e6ff99) drop-shadow(0 30px 40px #0008) brightness(1.1);scale:1.06}
@@ -59,9 +62,19 @@ nav a:hover{border-color:var(--cy)}
 .glow{fill:none;stroke:var(--cy);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 10px var(--cy))}
 .pad{fill:#0a0b24;stroke:#ffffff88;stroke-width:6;transition:.4s}
 .pad.on{stroke:var(--cy);fill:#22e6ff44;filter:drop-shadow(0 0 12px var(--cy))}
-#walker{position:absolute;left:0;top:0;height:230px!important;width:auto;max-width:none;z-index:5;filter:drop-shadow(0 12px 10px #0009)}
-#walker.moving{animation:step .45s ease-in-out infinite}
+#walker{position:absolute;left:0;top:0;z-index:5;will-change:transform}
+/* the img carries flip + jump so squash/stretch pivots on the feet */
+#walker img{height:230px;width:auto;max-width:none;transform-origin:50% 96%;filter:drop-shadow(0 12px 10px #0009)}
+#walker .moving{animation:step .45s ease-in-out infinite}
+#walker .idle{animation:hop 3.2s ease-in-out 1.4s infinite}
+#walker .jump{animation:jump .8s cubic-bezier(.3,.7,.4,1)}
 @keyframes step{50%{margin-top:-8px}}
+/* landing: crouch, leap, squash on touchdown, settle */
+@keyframes jump{0%{translate:0 0;scale:1}14%{translate:0 0;scale:1.08 .88}42%{translate:0 -120px;scale:.94 1.08}70%{translate:0 0;scale:1.1 .86}84%{translate:0 -14px;scale:.98 1.03}100%{translate:0 0;scale:1}}
+/* parked: a small happy hop now and then */
+@keyframes hop{0%,78%,100%{translate:0 0;scale:1}83%{translate:0 0;scale:1.05 .93}90%{translate:0 -38px;scale:.97 1.04}96%{translate:0 0;scale:1.04 .95}}
+.pad.land{animation:ring .8s ease-out}
+@keyframes ring{40%{stroke-width:14;r:40px}}
 #card{position:absolute;z-index:4;left:max(3vw,14px);top:50%;transform:translateY(-48%);width:min(430px,calc(100% - 28px));padding:22px;max-height:calc(100svh - 130px);overflow:auto;box-shadow:0 0 0 1px #22e6ff33,0 0 40px #ff2bd622}
 #card.in{animation:cin .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes cin{from{opacity:0;translate:-24px 0}}
@@ -91,8 +104,8 @@ nav a:hover{border-color:var(--cy)}
 .pc .thumb{border-radius:0;margin:0}
 .pt{padding:18px 20px 8px}.pt h3{font-size:22px;margin-bottom:6px}.pt p{color:var(--mute);font-size:15px;margin:0 0 12px}
 .contact{text-align:center;overflow:hidden;min-height:80svh;display:grid;align-items:center}
-.contact:before{content:"";position:absolute;inset:0;background:url(assets/sky.webp) center/cover;opacity:.75}
-.contact:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:url(assets/clouds.webp) center bottom/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 55%);mask:linear-gradient(transparent,#000 55%);}
+.contact:before{content:"";position:absolute;inset:0;background:radial-gradient(45% 50% at 50% 40%,#3a1f7a44,transparent)}
+.contact:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:url(assets/clouds.webp) center bottom/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 50%,#000 85%,transparent);mask:linear-gradient(transparent,#000 50%,#000 85%,transparent)}
 .contact .wrap{position:relative;z-index:2}.contact .cta{justify-content:center}.contact .lead{margin-inline:auto}
 footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--edge)}
 
@@ -102,12 +115,13 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
   #card{top:auto;bottom:12px;transform:none;max-height:50svh;padding:16px}
   .mini{width:60px;height:60px}.thumb{max-height:120px}
   #dots{top:84px;right:50%;transform:translateX(50%);flex-direction:row;gap:6px}#dots button{width:40px;height:40px}
-  #walker{height:180px}
+  #walker img{height:180px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="stars" aria-hidden="true"></canvas>
 <nav class="glass" aria-label="Main"><b>Nedim<i>.</i></b><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 
 <header class="hero">
@@ -121,9 +135,11 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
     <div id="frame"><img src="assets/avatar.webp" alt="Cartoon 3D Nedim at his desk, chin on hand, with a floating-island map on his monitor" width="1400" height="933"></div>
   </div>
   <div class="peek" aria-hidden="true">
-    <img src="assets/island-1.webp" alt="" style="left:2%;animation-delay:-1s">
-    <img src="assets/island-3.webp" alt="" style="left:40%;bottom:-22%;animation-delay:-3s">
-    <img src="assets/island-6.webp" alt="" style="right:2%;animation-delay:-2s">
+    <div class="isles">
+      <img src="assets/island-1.webp" alt="" style="left:2%;bottom:6%;animation-delay:-1s">
+      <img src="assets/island-3.webp" alt="" style="left:40%;bottom:-6%;animation-delay:-3s">
+      <img src="assets/island-6.webp" alt="" style="right:2%;bottom:6%;animation-delay:-2s">
+    </div>
     <div class="c"></div>
     <a class="cue" href="#journey" style="pointer-events:auto;text-decoration:none">Scroll to explore</a>
   </div>
@@ -131,10 +147,9 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
 
 <section id="journey" aria-label="Career journey, one island per job">
   <div class="stage">
-    <div class="sky" aria-hidden="true"></div>
     <div id="world" aria-hidden="true">
       <svg id="road" viewBox="0 0 3400 2100"></svg>
-      <img id="walker" src="assets/walker.webp" alt="">
+      <div id="walker"><img src="assets/walker.webp" alt="" width="400" height="600"></div>
     </div>
     <div class="clouds" aria-hidden="true"></div>
     <article id="card" class="glass" aria-live="polite"></article>

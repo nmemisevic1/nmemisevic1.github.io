@@ -38,7 +38,7 @@ const P = [[560, 1480], [980, 930], [1640, 640], [2380, 600], [2140, 1260], [286
 const ISL = 620;
 const world = document.getElementById('world'), road = document.getElementById('road');
 const sec = document.getElementById('journey'), card = document.getElementById('card'), dots = document.getElementById('dots');
-const walker = document.getElementById('walker');
+const walker = document.getElementById('walker'), wimg = walker.firstElementChild;
 
 world.insertAdjacentHTML('afterbegin', P.map(([x, y], i) =>
   `<img class="isl" id="isl${i}" src="assets/island-${i + 1}.webp" alt="" width="${ISL}" height="${ISL}" style="left:${x - ISL / 2}px;top:${y - ISL * .6}px;animation-delay:${-i * 1.3}s">`).join(''));
@@ -73,17 +73,27 @@ const fill = i => {
   pads.forEach((n, k) => n.classList.toggle('on', k <= i));
 };
 
-let cur = -1, cam = null, last = 0;
+let cur = -1, cam = null, last = 0, was = null;
+/* the avatar jumps when it lands on an island, then hops now and then while parked */
+const land = k => {
+  wimg.classList.remove('jump'); void wimg.offsetWidth; wimg.classList.add('jump');
+  const pd = pads[k]; pd.classList.remove('land'); void pd.getBBox(); pd.classList.add('land');
+};
+wimg.addEventListener('animationend', e => { if (e.animationName === 'jump') wimg.classList.remove('jump'); });
 const frame = () => {
   const total = sec.offsetHeight - innerHeight, r = sec.getBoundingClientRect();
-  const raw = Math.min(Math.max(-r.top / total, 0), 1) * (N - 1);
+  const raw = window.__raw ?? Math.min(Math.max(-r.top / total, 0), 1) * (N - 1);
   const i = Math.min(Math.floor(raw), N - 2), f = raw - i;
   let g = Math.min(Math.max((f - .25) / .5, 0), 1); g = g * g * (3 - 2 * g);
   segs.forEach((s, k) => s.b.style.strokeDashoffset = k < i ? 0 : k > i ? s.len : s.len * (1 - g));
   const p = segs[i].b.getPointAtLength(g * segs[i].len), q = segs[i].b.getPointAtLength(Math.min(g * segs[i].len + 4, segs[i].len));
   const flip = q.x < p.x - .5 ? -1 : 1;
-  walker.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-96%) scaleX(${flip})`;
-  walker.classList.toggle('moving', g > 0 && g < 1);
+  walker.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-96%)`;
+  wimg.style.transform = `scaleX(${flip})`;
+  const mv = g > 0 && g < 1;
+  wimg.classList.toggle('moving', mv); wimg.classList.toggle('idle', !mv);
+  if (was && !mv && !reduce) land(g >= 1 ? i + 1 : i);
+  was = mv;
   const wide = innerWidth > 900, sc = Math.min(Math.max(innerWidth / (wide ? 2000 : 1300), .38), .85);
   const tx = innerWidth * (wide ? .64 : .5) - p.x * sc, ty = innerHeight * (wide ? .5 : .34) - p.y * sc;
   if (!cam || reduce) cam = { x: tx, y: ty, s: sc };
@@ -108,4 +118,60 @@ if (!reduce && matchMedia('(pointer:fine)').matches) addEventListener('pointermo
   const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
   fr.style.transform = `perspective(1200px) rotateY(${x * -6}deg) rotateX(${y * 5}deg)`;
 });
+
+/* animated starfield behind the whole page: three depth layers that twinkle and drift with scroll, plus the odd shooting star */
+{
+  const cv = document.getElementById('stars'), cx = cv.getContext('2d');
+  const tint = ['255,255,255', '255,255,255', '190,245,255', '255,200,245', '255,230,200'];
+  const sprite = c => {
+    const s = document.createElement('canvas'); s.width = s.height = 32;
+    const x = s.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, `rgba(${c},1)`); g.addColorStop(.18, `rgba(${c},.85)`); g.addColorStop(.45, `rgba(${c},.18)`); g.addColorStop(1, `rgba(${c},0)`);
+    x.fillStyle = g; x.fillRect(0, 0, 32, 32); return s;
+  };
+  const spr = tint.map(sprite);
+  let W, H, dpr, stars = [], shots = [], nextShot = 0;
+  const seed = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(W * H / 2600, 650));
+    stars = Array.from({ length: n }, () => {
+      const z = Math.random() ** 2;                       // most stars far away and small
+      return { x: Math.random() * W, y: Math.random() * H, z, r: 1.2 + z * 5.5 + (Math.random() < .03 ? 5 : 0),
+        a: .35 + z * .55, tw: .6 + Math.random() * 2.2, ph: Math.random() * 6.3, c: spr[(Math.random() * spr.length) | 0] };
+    });
+  };
+  const draw = t => {
+    cx.clearRect(0, 0, W, H);
+    const sy = scrollY;
+    for (const s of stars) {
+      const y = ((s.y - sy * (.03 + s.z * .12)) % H + H) % H;
+      const x = (s.x + t * .004 * (.2 + s.z)) % W;
+      cx.globalAlpha = s.a * (reduce ? 1 : .55 + .45 * Math.sin(t * .001 * s.tw + s.ph));
+      cx.drawImage(s.c, x - s.r, y - s.r, s.r * 2, s.r * 2);
+    }
+    if (!reduce) {
+      if (t > nextShot) {
+        nextShot = t + 3500 + Math.random() * 6000;
+        const a = Math.PI * (.12 + Math.random() * .16);
+        shots.push({ x: Math.random() * W * .8, y: Math.random() * H * .45, vx: Math.cos(a) * 0.9, vy: Math.sin(a) * 0.9, t0: t, life: 900 + Math.random() * 500 });
+      }
+      shots = shots.filter(s => t - s.t0 < s.life);
+      for (const s of shots) {
+        const k = (t - s.t0) / s.life, d = (t - s.t0), hx = s.x + s.vx * d, hy = s.y + s.vy * d, L = 160;
+        const g = cx.createLinearGradient(hx, hy, hx - s.vx * L, hy - s.vy * L);
+        g.addColorStop(0, 'rgba(220,250,255,.95)'); g.addColorStop(1, 'rgba(34,230,255,0)');
+        cx.globalAlpha = Math.sin(Math.PI * k); cx.strokeStyle = g; cx.lineWidth = 2; cx.lineCap = 'round';
+        cx.beginPath(); cx.moveTo(hx, hy); cx.lineTo(hx - s.vx * L, hy - s.vy * L); cx.stroke();
+        cx.drawImage(spr[2], hx - 6, hy - 6, 12, 12);
+      }
+    }
+    cx.globalAlpha = 1;
+  };
+  const loop = t => { draw(t); requestAnimationFrame(loop); };
+  seed();
+  if (reduce) { draw(0); addEventListener('scroll', () => draw(0), { passive: true }); }
+  else requestAnimationFrame(loop);
+  addEventListener('resize', () => { seed(); if (reduce) draw(0); });
+}
 }
