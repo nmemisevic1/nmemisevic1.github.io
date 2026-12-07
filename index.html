@@ -1,498 +1,210 @@
 <!DOCTYPE html>
-<html>
-
-<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+<html lang="en">
 <head>
-  <title>Nedim Memisevic</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nedim Memišević</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, premium game level-select; a cartoon-film night world.
+   IDEA: a career as a floating-island world map; scrolling walks the avatar island to island.
+   PICTURE: imagegen 3D avatar at his desk in a glass frame; 6 landmark islands on a glowing path.
+   COLOUR and TYPE: deep navy, cyan #22e6ff, magenta #ff2bd6, warm orange; Outfit + Inter.
+   LAYOUT: glass nav → hero (text left, avatar right, islands peeking) → sticky world → projects → contact. */
+:root{color-scheme:dark;--bg:#0a0b24;--ink:#f2f3ff;--mute:#aab0d6;--cy:#22e6ff;--mg:#ff2bd6;--glass:rgba(22,24,62,.55);--edge:rgba(150,170,255,.22);--par:0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+html{background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-radius:22px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;font:600 17px Outfit,sans-serif;text-decoration:none;border:1.5px solid #ffffff55;transition:transform .2s,box-shadow .2s}
+.btn.p{background:linear-gradient(90deg,var(--cy),var(--mg));border:0;color:#fff;box-shadow:0 0 30px #22e6ff55,0 0 50px #ff2bd633}
+.btn:hover{transform:translateY(-2px)}.btn.p:hover{box-shadow:0 0 40px #22e6ff88,0 0 70px #ff2bd655}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
 
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,400i,600,700&display=swap" rel="stylesheet">
-  <link href="fonts/mdi/css/materialdesignicons.min.css" media="all" rel="stylesheet" />
+nav{position:fixed;z-index:30;top:14px;left:max(2vw,10px);right:max(2vw,10px);display:flex;flex-wrap:wrap;align-items:center;gap:2px 30px;padding:8px 28px;border-radius:18px}
+nav b{font:700 26px Outfit;margin-right:auto}nav b i{font-style:normal;color:var(--cy)}
+nav a{text-decoration:none;font:500 17px Outfit;padding:10px 0;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--cy)}
 
-  <link rel="stylesheet" href="style/style.css">
-  
-  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico"/>
-  
-  <script src="scripts/cdnjs.cloudflare.com/ajax/libs/prefixfree/1.0.7/prefixfree.min.js"></script>
-  <script src="scripts/ajax.googleapis.com/ajax/libs/jquery/2.2.0/jquery.min.js"></script>
-  <script src="scripts/cdnjs.cloudflare.com/ajax/libs/mixitup/2.1.11/jquery.mixitup.min.js"></script>
-  <script src="scripts/cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.0/jquery.waypoints.min.js"></script>
-  <script src="https://code.iconify.design/1/1.0.7/iconify.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.rawgit.com/konpa/devicon/df6431e323547add1b4cf45992913f15286456d3/devicon.min.css">
-  <link rel="stylesheet" href="">
-  <link rel="stylesheet" href="">
-  <!-- LOCAL -->
-  <script src="scripts/pt.min.js"></script>
-  <script src="scripts/index.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/7.1.0/firebase-app.js"></script>
-  <script src="scripts/firebase.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/7.1.0/firebase-auth.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/7.1.0/firebase-database.js"></script>
-  <script src="scripts/firebaseadder.js"></script>
-  <script src="scripts/submitForm.js"></script>
-  <script src="scripts/modal.js"></script>
-  <script>registerVisit();</script>
+/* hero */
+.hero{position:relative;min-height:100svh;padding:120px max(4vw,16px) 0;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(60% 50% at 75% 35%,#2a1f6a88,transparent),radial-gradient(40% 40% at 10% 20%,#16307055,transparent)}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,92px);letter-spacing:-.01em}
+.ttl{font:600 clamp(19px,2.1vw,28px) Outfit;color:var(--cy);margin:10px 0 14px}
+.hero p{color:#cfd3f2;font-size:18px;max-width:44ch;margin:0 0 30px}
+.hi{font:600 clamp(18px,1.8vw,22px) Outfit;color:#dfe3ff;margin-bottom:6px}.hi span{display:inline-block;transform-origin:70% 80%;animation:wave 2.4s ease-in-out 1s 2}
+@keyframes wave{0%,60%,100%{rotate:0deg}10%,30%{rotate:16deg}20%,40%{rotate:-8deg}}
+#frame{position:relative;border-radius:28px;padding:4px;background:linear-gradient(135deg,var(--mg),#7a5cff 45%,var(--cy));box-shadow:0 0 40px #ff2bd655,0 0 70px #22e6ff33;transition:transform .3s ease-out}
+#frame img{border-radius:24px;width:100%;aspect-ratio:3/2;object-fit:cover}
+.peek{position:relative;flex:none;height:clamp(230px,28vw,380px);margin:auto calc(-1*max(4vw,16px)) 0;padding-top:clamp(10px,3vw,40px);pointer-events:none}
+/* island bases dissolve softly into the cloud band (box extends 40% above the peek so the mask never cuts the tops) */
+.isles{position:absolute;inset:-40% 0 0;-webkit-mask:linear-gradient(to top,transparent 20%,#000 40%);mask:linear-gradient(to top,transparent 20%,#000 40%)}
+.peek img{position:absolute;bottom:-8%;width:clamp(170px,22vw,320px);animation:bob 6s ease-in-out infinite}
+.peek .c{position:absolute;inset:auto 0 0;height:75%;-webkit-mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);mask:linear-gradient(transparent,#000 35%,#000 70%,transparent)}
+/* base clouds, plus a mirrored patch that fills the gap in the middle of the image; its sides fade so no seam shows */
+.c i{position:absolute;inset:0}
+.c .cb{background:url(assets/clouds.webp) center 70%/cover no-repeat}
+.c .cm{left:22%;right:22%;top:12%;background:url(assets/clouds.webp) 0 75%/180% auto no-repeat;transform:scaleX(-1);-webkit-mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
+.cue{position:absolute;z-index:3;left:50%;top:6px;transform:translateX(-50%);font:500 17px Outfit;color:#e6e8ff;text-align:center}
+.cue:after{content:"";display:block;width:14px;height:14px;margin:6px auto 0;border:solid var(--cy);border-width:0 3px 3px 0;transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 5px}}
+@keyframes bob{50%{translate:0 -14px}}
+
+/* journey */
+#journey{position:relative;height:calc(6 * 120vh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(50% 40% at 70% 30%,#3a1f7a33,transparent),radial-gradient(40% 35% at 20% 70%,#12407033,transparent)}
+.clouds{position:absolute;inset:auto -10% -6% -10%;height:42%;background:url(assets/clouds.webp) center bottom/cover no-repeat;z-index:2;pointer-events:none;transform:translateX(calc(var(--par) * -8%));-webkit-mask:linear-gradient(transparent,#000 45%,#000 80%,transparent);mask:linear-gradient(transparent,#000 45%,#000 80%,transparent)}
+#world{position:absolute;left:0;top:0;width:3400px;height:2100px;transform-origin:0 0;will-change:transform;z-index:1}
+.isl{position:absolute;max-width:none;filter:drop-shadow(0 30px 40px #0008);transition:filter .5s,scale .5s;animation:bob 7s ease-in-out infinite}
+.isl.on{filter:drop-shadow(0 0 40px #22e6ff99) drop-shadow(0 30px 40px #0008) brightness(1.1);scale:1.06}
+.isl:not(.on):not(.done){filter:drop-shadow(0 30px 40px #0008) saturate(.75) brightness(.8)}
+#road{position:absolute;inset:0;width:3400px;height:2100px;overflow:visible;pointer-events:none}
+.dash{fill:none;stroke:#e8f6ff;stroke-opacity:.55;stroke-width:9;stroke-linecap:round;stroke-dasharray:2 24}
+.glow{fill:none;stroke:var(--cy);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 10px var(--cy))}
+.pad{fill:#0a0b24;stroke:#ffffff88;stroke-width:6;transition:.4s}
+.pad.on{stroke:var(--cy);fill:#22e6ff44;filter:drop-shadow(0 0 12px var(--cy))}
+#walker{position:absolute;left:0;top:0;z-index:5;will-change:transform}
+/* the img carries flip + jump so squash/stretch pivots on the feet */
+#walker img{height:230px;width:auto;max-width:none;transform-origin:50% 96%;filter:drop-shadow(0 12px 10px #0009)}
+#walker .moving{animation:step .45s ease-in-out infinite}
+#walker .idle{animation:hop 3.2s ease-in-out 1.4s infinite}
+#walker .jump{animation:jump .8s cubic-bezier(.3,.7,.4,1)}
+@keyframes step{50%{margin-top:-8px}}
+/* landing: crouch, leap, squash on touchdown, settle */
+@keyframes jump{0%{translate:0 0;scale:1}14%{translate:0 0;scale:1.08 .88}42%{translate:0 -120px;scale:.94 1.08}70%{translate:0 0;scale:1.1 .86}84%{translate:0 -14px;scale:.98 1.03}100%{translate:0 0;scale:1}}
+/* parked: a small happy hop now and then */
+@keyframes hop{0%,78%,100%{translate:0 0;scale:1}83%{translate:0 0;scale:1.05 .93}90%{translate:0 -38px;scale:.97 1.04}96%{translate:0 0;scale:1.04 .95}}
+.pad.land{animation:ring .8s ease-out}
+@keyframes ring{40%{stroke-width:14;r:40px}}
+#card{position:absolute;z-index:4;left:max(3vw,14px);top:50%;transform:translateY(-48%);width:min(430px,calc(100% - 28px));padding:22px;max-height:calc(100svh - 130px);overflow:auto;box-shadow:0 0 0 1px #22e6ff33,0 0 40px #ff2bd622}
+#card.in{animation:cin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes cin{from{opacity:0;translate:-24px 0}}
+.ch{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.mini{width:84px;height:84px;border-radius:18px;object-fit:cover;flex:none;border:2px solid #22e6ff66}
+.mono{display:grid;place-items:center;background:linear-gradient(135deg,#1b1f5a,#12143a);font:700 26px Outfit;color:#fff;letter-spacing:.02em}
+#card h3{font-size:clamp(24px,2.4vw,32px)}
+.when{color:#dfe3ff;font-size:15px;margin:4px 0 6px}
+.role{display:inline-block;font:600 14px Outfit;padding:3px 12px;border-radius:999px;border:1.5px solid var(--cy);color:#dffaff;box-shadow:0 0 12px #22e6ff44}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:14px;background:#141640}
+.pts{margin:0 0 14px;padding:0;list-style:none;font-size:15px}
+.pts li{position:relative;padding-left:20px;margin-bottom:7px}.pts li:before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 14px}
+.chips li{font:600 13px Outfit;padding:4px 12px;border-radius:999px;border:1.5px solid #22e6ffaa;color:#e8fbff}
+.lnk{color:var(--mg);font-weight:600;text-decoration:none}.lnk:hover{text-decoration:underline}
+#dots{position:absolute;z-index:4;right:max(2.4vw,10px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+#dots button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffffcc;background:#0a0b24aa;color:#fff;font:600 16px Outfit;cursor:pointer;transition:.3s}
+#dots .on{border-color:var(--mg);color:var(--mg);box-shadow:0 0 16px var(--mg),inset 0 0 10px #ff2bd655}
+
+/* projects + contact */
+.band{position:relative;padding:clamp(70px,9vw,130px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.band h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:10px}
+.lead{color:var(--mute);margin:0 0 40px;max-width:52ch;font-size:18px}
+#proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+/* "under construction" cards: Nedim in a hard hat drifting in space, tools floating off, caution tape across */
+.build{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 18%,#cff,transparent),radial-gradient(1px 1px at 88% 62%,#fff,transparent),radial-gradient(1px 1px at 55% 12%,#fcf,transparent),radial-gradient(60% 70% at 50% 45%,#2a1f6a,#0d0f33)}
+.astro{position:absolute;left:38%;top:4%;height:96%;aspect-ratio:2/3;rotate:-14deg;animation:drift 7s ease-in-out infinite}
+.astro img{width:100%;height:100%;filter:drop-shadow(0 0 14px #22e6ff55)}
+.hat{position:absolute;left:35.5%;top:-.6%;width:32%;rotate:6deg}
+@keyframes drift{50%{translate:6px -10px;rotate:-6deg}}
+.tool{position:absolute;filter:drop-shadow(0 0 6px #22e6ff66)}
+.t1{width:34px;left:14%;top:20%;animation:spin 9s linear infinite}
+.t2{width:16px;left:76%;top:16%;animation:spin 6s linear infinite reverse}
+.t3{width:12px;left:24%;top:62%;animation:spin 7s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.tape{position:absolute;left:-8%;right:-8%;bottom:12%;height:30px;rotate:-5deg;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#ffc21a 0 16px,#15152b 16px 32px);box-shadow:0 4px 14px #0008}
+.tape span{background:#ffc21a;color:#15152b;font:700 13px Outfit;letter-spacing:.06em;text-transform:uppercase;padding:2px 12px;border-radius:4px}
+.soon .pt p{font-style:italic}
+.pc{overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 0 0 1px #22e6ff77,0 20px 50px #ff2bd633}
+.pc .thumb{border-radius:0;margin:0}
+.pt{padding:18px 20px 8px}.pt h3{font-size:22px;margin-bottom:6px}.pt p{color:var(--mute);font-size:15px;margin:0 0 12px}
+.contact{text-align:center;overflow:hidden;min-height:80svh;display:grid;align-items:center}
+.contact:before{content:"";position:absolute;inset:0;background:radial-gradient(45% 50% at 50% 40%,#3a1f7a44,transparent)}
+.contact:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:url(assets/clouds.webp) center bottom/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 50%,#000 85%,transparent);mask:linear-gradient(transparent,#000 50%,#000 85%,transparent)}
+.contact .wrap{position:relative;z-index:2}.contact .cta{justify-content:center}.contact .lead{margin-inline:auto}
+#msg{max-width:640px;margin:0 auto 34px;padding:22px;text-align:left;display:grid;gap:14px}
+#msg .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#msg label{display:grid;gap:6px;font:600 14px Outfit;color:#dfe3ff}
+#msg input,#msg textarea{font:16px Inter,sans-serif;color:var(--ink);background:#0a0b24aa;border:1.5px solid var(--edge);border-radius:12px;padding:11px 14px;resize:vertical}
+#msg input:focus,#msg textarea:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px #22e6ff33}
+#msg .hp{position:absolute;left:-9999px}
+#msg .send{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#msg button{cursor:pointer}#msg button:disabled{opacity:.6;cursor:wait}
+#msgst{font-size:15px;color:var(--mute)}#msgst.ok{color:var(--cy)}#msgst.err{color:#ff7ab8}
+@media(max-width:600px){#msg .row{grid-template-columns:1fr}}
+footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--edge)}
+
+@media(max-width:900px){
+  .hero .in{grid-template-columns:1fr}
+  nav{padding:6px 16px;gap:0 18px}nav b{font-size:22px}nav a{font-size:15px}
+  #card{top:auto;bottom:12px;transform:none;max-height:50svh;padding:16px}
+  .mini{width:60px;height:60px}.thumb{max-height:120px}
+  #dots{top:84px;right:50%;transform:translateX(50%);flex-direction:row;gap:6px}#dots button{width:40px;height:40px}
+  #walker img{height:180px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<div class="overflow-wrap">
+<canvas id="stars" aria-hidden="true"></canvas>
+<nav class="glass" aria-label="Main"><b>Nedim<i>.</i></b><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 
-<!-- HOME -->
-  <div class="modal-wrap flex">
-    <div class="mask"></div>
-    <div class="modal" id="modal">
-      <div class="carousel-wrap">
-        
-        <div class="window">
-          <div id="carousel">
-          <div class="slide"></div>
-          <div class="slide"></div>
-          <div class="slide"></div>
-          </div>
-          <i class="mdi mdi-chevron-left" id="prev"></i>
-          <i class="mdi mdi-chevron-right" id="next"></i>
-        </div>
-
-      </div>
-      <div class="info-box">
-        <div class="title"></div>
-        <div class="tag"></div>
-        <div class="detail"></div>
-        <a href="#" target="_blank"><div class="button"><i class="mdi mdi-open-in-new"></i>VIEW SITE</div></a>
-      </div>
-      <i class="close mdi mdi-close"></i>
+<header class="hero">
+  <div class="in">
+    <div>
+      <div class="hi"><span aria-hidden="true">👋</span> Hi, I'm</div>
+      <h1>Nedim Memišević</h1>
+      <div class="ttl">Senior AI / ML Engineer · Sarajevo</div>
+      <p>I build AI that does real work: multi-agent systems, RAG pipelines and WhatsApp bots that people actually talk to. I came to it from the other side of computing, writing real-time C++ and CUDA for 3D tools used on <i>Gothic Remake</i> and <i>Alone in the Dark</i>. These days I help LLMs make sense of messy documents, and I still love a good hackathon.</p>
+      <div class="cta"><a class="btn p" href="#journey">Start the journey</a><a class="btn" href="Nedim_Memisevic_Resume.pdf">Download CV</a></div>
     </div>
+    <div id="frame"><img src="assets/avatar.webp" alt="Cartoon 3D Nedim at his desk, chin on hand, with a floating-island map on his monitor" width="1400" height="933"></div>
   </div>
-
-  <section id="home" class="flex height-fix" style="background-color:#000000;">
-      <canvas id="canvas" class="canvas"></canvas>
-    <!--<div id="pt" class="canvas"></div>-->
-    <div class="flex">
-
-      <div class="text">
-        Hello, I'm <span class="highlight">Nedim Memišević</span>.
-        <br>
-        I'm a software developer.
-      </div>
-
-      <div class="button page-link" dest="portfolio">View my work <i class="mdi mdi-arrow-right"></i></div>
-
-      <nav class="flex">
-        <div class="link-wrap">
-          <div class="active page-link" dest="home">home</div>
-          <div class="page-link" dest="about">about</div>
-          <div class="page-link" dest="portfolio">portfolio</div>
-          <!--<div class="page-link" dest="blog">blog</div>-->
-          <div class="page-link" dest="contact">contact</div>
-        </div>
-        <i class="mdi mdi-menu"></i>
-      </nav>
+  <div class="peek" aria-hidden="true">
+    <div class="isles">
+      <img src="assets/island-1.webp" alt="" style="left:2%;bottom:6%;animation-delay:-1s">
+      <img src="assets/island-3.webp" alt="" style="left:40%;bottom:-6%;animation-delay:-3s">
+      <img src="assets/island-6.webp" alt="" style="right:2%;bottom:6%;animation-delay:-2s">
     </div>
+    <div class="c"><i class="cb"></i><i class="cm"></i></div>
+    <a class="cue" href="#journey" style="pointer-events:auto;text-decoration:none">Scroll to explore</a>
+  </div>
+</header>
 
-  </section>
-
-<!-- ABOUT -->
-  <section id="about">
-    <div class="container flex">
-
-      <div class="header waypoint" data-animation="slide-in-left">ABOUT</div>
-      <div class="header-bar waypoint" data-animation="slide-in-left" data-delay=".5s"></div>
-
-      <div class="flex row label-wrap">
-        <div class="flex row-gt-sm">
-        <div class="flex bullet-wrap ">
-          <div class="hex-wrap waypoint" data-animation="flip-in-x">
-            <div class="hexagon">
-              <i class="devicon-cplusplus-plain"></i>
-            </div>
-          </div>
-          <div class="waypoint" data-animation="fade-in">
-            <div class="label bold">C++</div>
-            <div>The one where I fell in love for</div>
-          </div>
-        </div>
-
-        <div class="flex bullet-wrap " >
-          <div class="hex-wrap waypoint" data-animation="flip-in-x" data-delay=".2s">
-            <div class="hexagon">
-                <i class="devicon-android-plain"></i>
-            </div>
-          </div>
-          <div class="waypoint" data-animation="fade-in" data-delay=".2s">
-            <div class="label bold">Android</div>
-            <div>The one where I found what I want to do</div>
-          </div>
-        </div>
-        </div>
-        <div class="flex row-gt-sm">
-          <div class="flex bullet-wrap " >
-            <div class="hex-wrap waypoint" data-animation="flip-in-x" data-delay=".4s">
-              <div class="hexagon">
-                  <i class="devicon-csharp-plain"></i>
-              </div>
-            </div>
-            <div class="waypoint" data-animation="fade-in" data-delay=".4s">
-              <div class="label bold">C#</div>
-              <div>The one where I did the most</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="skills-wrapper flex row-gt-sm">
-        
-
-        <div class="flex flex-50-gt-sm waypoint bars-wrap"  data-animation="slide-in-right">
-          <div class="bar flex">
-            <div class="bar fill" style="width:90%">
-              <div class="tag bold flex">C++</div>
-            </div>
-            <span>90%</span>
-          </div>
-
-          <div class="bar flex">
-            <div class="bar fill" style="width:85%">
-              <div class="tag bold flex">Java Android</div>
-            </div>
-            <span>85%</span>
-          </div>
-
-
-          <div class="bar flex">
-            <div class="bar fill" style="width:80%">
-              <div class="tag bold flex">C</div>
-            </div>
-            <span>80%</span>
-          </div>
-
-          <div class="bar flex">
-            <div class="bar fill" style="width:90%">
-              <div class="tag bold flex">C#</div>
-            </div>
-            <span>90%</span>
-          </div>
-
-          <div class="bar flex">
-            <div class="bar fill" style="width:75%">
-              <div class="tag bold flex">React.js</div>
-            </div>
-            <span>75%</span>
-          </div>
-
-          <div class="bar flex">
-            <div class="bar fill" style="width:65%">
-              <div class="tag bold flex">Node.js</div>
-            </div>
-            <span>65%</span>
-          </div>
-
-          <div class="bar flex">
-            <div class="bar fill" style="width:60%">
-              <div class="tag bold flex">Databases</div>
-            </div>
-            <span>60%</span>
-          </div>
-
-          <div class="bar flex">
-            <div class="bar fill" style="width:50%">
-              <div class="tag bold flex">Photoshop</div>
-            </div>
-            <span>50%</span>
-          </div>
-          <div class="bar flex">
-            <div class="bar fill" style="width:30%">
-              <div class="tag bold flex">AI</div>
-            </div>
-            <span>20%</span>
-          </div>
-        </div>
-        <div class="flex flex-50-gt-sm waypoint" data-animation="slide-in-left">
-          <img src="img/me.png" class="me">
-          <!-- <div><img class="up-arrow" src="img/up-arrow.png"></div> -->
-          <div class="label bold">A little about me</div>
-          <div>
-            I'm Bachelor graduate at <a class="highlight" href="http://www.etf.unsa.ba/" target="_blank">Faculty of Electrical Engineering</a> (grad. 2020) in Sarajevo, BA.
-            <br>
-            I am spending my free time by learning as much as I can, in fields I find interesting.
-            <br>
-            <span class="page-link highlight" dest="contact">Contact me.</span>
-            <br>
-            <br>
-            
-          </div>
-        </div>
-      </div>
+<section id="journey" aria-label="Career journey, one island per job">
+  <div class="stage">
+    <div id="world" aria-hidden="true">
+      <svg id="road" viewBox="0 0 3400 2100"></svg>
+      <div id="walker"><img src="assets/walker.webp" alt="" width="400" height="600"></div>
     </div>
-  </section>
+    <div class="clouds" aria-hidden="true"></div>
+    <article id="card" class="glass" aria-live="polite"></article>
+    <div id="dots"></div>
+  </div>
+</section>
 
-<!-- PORTFOLIO -->
-  <section class="flex" id="portfolio">
-    <svg preserveAspectRatio="none" viewBox="0 0 100 102" height="75" width="100%" version="1.1" xmlns="http://www.w3.org/2000/svg" class="svgcolor-light">
-      <path d="M 100 1 L 0 0" fill="white" stroke="white"></path>
-    </svg>
-    <div class="header waypoint" data-animation="slide-in-right">PROJECTS</div>
-    <div class="header-bar waypoint" data-animation="slide-in-right" data-delay=".3s"></div>
+<section class="band" id="projects">
+  <div class="wrap"><h2>Side quests</h2><p class="lead">Things I built on my own time. Mostly, teaching models to predict sports.</p><div id="proj"></div></div>
+</section>
 
-    <div class="filter-wrap waypoint" data-animation="fade-in">
-      <div class="flex row">
-        <div class="filter" data-filter="all">ALL</div>
-        <div class="filter" data-filter=".mobile">MOBILE</div>
-        <div class="filter" data-filter=".desktop">DESKTOP</div>
-        <div class="filter" data-filter=".ai">AI</div>
-        <div class="filter" data-filter=".web">WEB</div>
-      </div>
-      <div class="float-bar">
-        <div class="flex row">
-          <div class="filter" data-filter="all">ALL</div>
-          <div class="filter" data-filter=".mobile">MOBILE</div>
-          <div class="filter" data-filter=".desktop">DESKTOP</div>
-          <div class="filter" data-filter=".ai">AI</div>
-          <div class="filter" data-filter=".web">WEB</div>
-        </div>
-      </div>
-    </div>
-
-    <div id="gallery" class="container flex row wrap waypoint">
-      <div class="mix desktop ai" data-my-order="1">
-        <div>
-          <div class="card"></div>
-          <div class="text">
-            <div class="bold">Betting Whisperer</div>
-            <span class="highlight">C#, Python</span>
-          </div>
-          <div class="button" id="whisperer">SEE MORE</div>
-        </div>
-      </div>
-
-      <div class="mix desktop" data-my-order="1">
-        <div>
-          <div class="card"></div>
-          <div class="text">
-            <div class="bold">ASML 2018</div>
-            <span class="highlight">C++ (Emb. Sys.)</span>
-          </div>
-          <div class="button" id="asml">SEE MORE</div>
-        </div>
-      </div>
-
-      <div class="mix mobile" data-my-order="1">
-        <div>
-          <div class="card"></div>
-          <div class="text">
-            <div class="bold">JPEPBIH 2018</div>
-            <span class="highlight">Xamarin</span>
-          </div>
-          <div class="button" id="epbih">SEE MORE</div>
-        </div>
-      </div>
-
-      <div class="mix desktop" data-my-order="1">
-        <div>
-          <div class="card"></div>
-          <div class="text">
-            <div class="bold">Keno Lottery</div>
-            <span class="highlight">Raw C++</span>
-          </div>
-          <div class="button" id="keno">SEE MORE</div>
-        </div>
-      </div>
-
-      <div class="mix mobile" data-my-order="1">
-        <div>
-          <div class="card"></div>
-          <div class="text">
-            <div class="bold">Quizzy</div>
-            <span class="highlight">Java (Android)</span>
-          </div>
-          <div class="button" id="quizzy">SEE MORE</div>
-        </div>
-      </div>
-
-      <div class="mix web" data-my-order="1">
-        <div>
-          <div class="card"></div>
-          <div class="text">
-            <div class="bold">Mivex Web Shop</div>
-            <span class="highlight">Vanilla JS, Mongo DB</span>
-          </div>
-          <div class="button" id="mivex">SEE MORE</div>
-        </div>
-      </div>
-      <br>
-      
-  </section>
-
-<!-- BLOG -->
-  <section id="contact1" style="display:none;">
-    <!--<div class="container flex">
-
-      <div class="header waypoint" data-animation="slide-in-left">BLOG</div>
-      <div class="header-bar waypoint" data-animation="slide-in-left" data-delay=".5s"></div>
-
-      <div class="flex row wrap">
-        <div class="flex row-gt-sm">
-          <a href="http://blog.eyecuelab.com/2016/04/29/breaking-your-coders-block/" target="_blank">
-            <div class="blog-wrap waypoint" data-animation="fade-in">
-              <div class="fade-wrap">
-                <div class="thumb" id="thumb-1"></div>
-                <div class="label bold">Breaking Your Coder's Block</div>
-                <div class="date">APRIL 29, 2016</div>
-                <div class="bar"></div>
-                <div class="text">
-                  At one time or another, as a developer, we've all found ourselves hopelessly stuck on a coding issue...
-                </div>
-              </div>
-            </div>
-          </a>
-          <a href="http://blog.eyecuelab.com/2015/03/19/this-is-your-brain-on-caffeine/" target="_blank">
-            <div class="blog-wrap waypoint" data-animation="fade-in" data-delay=".2s">
-              <div class="fade-wrap">
-                <div class="thumb" id="thumb-2"></div>
-                <div class="label bold">!Awake: This is Your Brain on Caffeine</div>
-                <div class="date">MARCH 19, 2015</div>
-                <div class="bar"></div>
-                <div class="text">
-                  If there's one thing I can truly claim to be an expert on, it's staying awake. For five years I struggled to stay employed...
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="flex row-gt-sm">
-          <a href="http://blog.eyecuelab.com/2015/03/04/getting-a-handle-on-handlebars/" target="_blank">
-            <div class="blog-wrap waypoint" data-animation="fade-in" data-delay=".4s">
-              <div class="fade-wrap">
-                <div class="thumb" id="thumb-3"></div>
-                <div class="label bold">Getting a Handle on Handlebars</div>
-                <div class="date">MARCH 04, 2015</div>
-                <div class="bar"></div>
-                <div class="text">
-                  Here at EyeCue Lab we render most of our data-laden HTML pages in Handlebar templates...
-                </div>
-              </div>
-            </div>
-          </a>
-          <a href="http://blog.eyecuelab.com/2015/02/23/essential_extensions/" target="_blank">
-            <div class="blog-wrap waypoint" data-animation="fade-in" data-delay=".6s">
-              <div class="fade-wrap">
-                <div class="thumb" id="thumb-4"></div>
-                <div class="label bold">5 Extensions for Your Chrome Toolbelt</div>
-                <div class="date">FEBRUARY 23, 2015</div>
-                <div class="bar"></div>
-                <div class="text">
-                  If you're not using Google Chrome as a front-end web developer, you're missing out. Not only is Chrome the...
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>BLOG -->
-  </section>
-  
-  <!-- CONTACT -->
-  <section id="contact">
-    <svg preserveAspectRatio="none" viewBox="0 0 100 102" height="75" width="100%" version="1.1" xmlns="http://www.w3.org/2000/svg" class="svgcolor-light">
-      <path d="M 100 1 L 0 0" fill="white" stroke="white"></path>
-    </svg>
-    <div class="container flex">
-      <div class="header waypoint" data-animation="slide-in-left">CONTACT</div>
-      <div class="header-bar waypoint" data-animation="slide-in-right" data-delay=".25s"></div>
-      <div class="highlight waypoint" data-animation="slide-in-right" data-delay=".5s">Have a question or want to work together?</div>
-      <form name="contactform"> 
-        <input placeholder="Name" type="text" name="name" id="name" required>
-        <input placeholder="Enter email" type="email" name="email" id="email" required>
-        <textarea placeholder="Your Message" type="text" name="message" id="message" required></textarea>
-        <!--<p>
-        <label for='name'>Your Name:</label> <br>
-        <input type="text" name="name">
-        </p>
-        <p>
-        <label for='email'>Email Address:</label> <br>
-        <input type="text" name="email"> <br>
-        </p>
-        <p>
-        <label for='message'>Message:</label> <br>
-        <textarea name="message"></textarea>
-        </p>-->
-        <div id="success">
-          <div>Your message was sent successfully. Thanks!<span id="close" class="mdi mdi-close"></span></div>
-        </div>
-        <input class="button" type="submit" value="Submit" onclick="submitForm()"><br>
-      </form>
-      <!--<form action="https://formspree.io/nmemisevic1@gmail.com" method="POST" class="waypoint" data-animation="pop-in" data-delay=".5s" id="contact-form">
-        <input placeholder="Name" type="text" name="name" required>
-        <input placeholder="Enter email" type="email" name="email" required>
-        <textarea placeholder="Your Message" type="text" name="message"></textarea>
-        
-        <input class="button" type="submit" id="submit" name="submit" value=SUBMIT>
-      </form>-->
-      <h2>or..</h2>
-      <div class="button page-link" dest="portfolio" onclick="window.open('nmemisevic1CV.pdf')">Check out my resume<i class="mdi mdi-arrow-right"></i></div>
-    </div>
-  </section>
-
-  <footer>
-    <i class="mdi mdi-chevron-double-up page-link" dest="home"></i>
-
-    <div class="icon-wrap flex row">
-      <a href="https://www.linkedin.com/in/nedim-memisevic/">
-        <div class="flex icon" id="icon-2">
-          <i class="mdi mdi-linkedin"></i>
-        </div>
-      </a>
-      <a href="https://www.facebook.com/el.pr3sid3nt3">
-        <div class="flex icon" id="icon-3">
-          <i class="mdi mdi-facebook"></i>
-        </div>
-      </a>
-      <a href="https://www.instagram.com/memisevicc/">
-        <div class="flex icon" id="icon-4">
-          <i class="mdi mdi-instagram"></i>
-        </div>
-      </a>
-      <a href="https://github.com/nmemisevic1">
-        <div class="flex icon" id="icon-5">
-          <span class="iconify" data-icon="mdi-github" data-inline="false"></span>
-        </div>
-      </a>
-    </div>
-    <div class="info-box">
-      <div class="footnote"><span class="highlight">&copy;2020</span></div>
-    </div>
-  </footer>
-
-</div>
-
-<div id="preload">
-   <img src="img/me.png"/>
-   <img src="img/thumb-1.jpg"/>
-   <img src="img/thumb-2.jpg"/>
-   <img src="img/thumb-3.jpg"/>
-   <img src="img/thumb-4.jpg"/>
-   <img src="img/thumb-5.jpg"/>
-   <img src="img/thumb-6.jpg"/>
-   <!--<img src="img/thumb-6.jpg"/>-->
-   <img src="img/slides/mivex-0.png"/>
-   <img src="img/slides/mivex-1.png"/>
-   <img src="img/slides/mivex-2.png"/>
-   <img src="img/slides/whisperer-0.png"/>
-   <img src="img/slides/whisperer-1.png"/>
-   <img src="img/slides/whisperer-2.png"/>
-   <img src="img/slides/quizzy-0.png"/>
-   <img src="img/slides/quizzy-1.png"/>
-   <img src="img/slides/quizzy-2.png"/>
-   <img src="img/slides/asml-0.png"/>
-   <img src="img/slides/asml-1.png"/>
-   <img src="img/slides/asml-2.png"/>
-   <img src="img/slides/keno-0.png"/>
-   <img src="img/slides/keno-1.png"/>
-   <img src="img/slides/keno-2.png"/>
-   <img src="img/slides/epbih-0.png"/>
-   <img src="img/slides/epbih-1.png"/>
-   <img src="img/slides/epbih-2.png"/>
-</div>
-
+<section class="band contact" id="contact">
+  <div class="wrap"><h2>Let's build something</h2><p class="lead">Open to AI/ML roles and projects.</p>
+  <form id="msg" class="glass" novalidate>
+    <div class="row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label></div>
+    <label>Message<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="send"><button class="btn p" type="submit">Send message</button><span id="msgst" role="status" aria-live="polite"></span></div>
+  </form>
+  <div class="cta"><a class="btn" href="https://www.linkedin.com/in/nedim-memisevic/">LinkedIn</a><a class="btn" href="https://github.com/nmemisevic1">GitHub</a><a class="btn" href="Nedim_Memisevic_Resume.pdf">Download CV</a></div></div>
+</section>
+<footer><span>© 2026 Nedim Memišević</span><span>Visits are logged by approximate city only, no IP addresses are stored · Art generated with imagegen</span></footer>
+<script src="site.js"></script>
 </body>
 </html>
-
-<script src="scripts/canvas.js"></script>
