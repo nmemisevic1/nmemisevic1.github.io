@@ -86,6 +86,7 @@ nav a:hover{border-color:var(--cy)}
 @keyframes ring{40%{stroke-width:14;r:40px}}
 #card{position:absolute;z-index:4;left:max(3vw,14px);top:50%;transform:translateY(-48%);width:min(430px,calc(100% - 28px));padding:22px;max-height:calc(100svh - 130px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#22e6ff66 transparent;box-shadow:0 0 0 1px #22e6ff33,0 0 40px #ff2bd622}
 #card.in{animation:cin .5s cubic-bezier(.2,.8,.2,1)}
+#card{transition:opacity .35s,visibility .35s}#card.away{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes cin{from{opacity:0;translate:-24px 0}}
 .ch{display:flex;gap:14px;align-items:center;margin-bottom:14px}
 .mini{width:84px;height:84px;border-radius:18px;object-fit:cover;flex:none;border:2px solid #22e6ff66}

@@ -73,6 +73,7 @@ const fill = i => {
     <img class="thumb" src="assets/job-${i + 1}.webp" alt="" width="960" height="540">
     <ul class="pts">${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${chips(s.tech)}
     ${s.link ? `<a class="lnk" href="${esc(s.link[1])}" target="_blank" rel="noopener">${esc(s.link[0])} ↗</a>` : ''}`;
+  card.scrollTop = 0;   // every job starts reading from the top
   card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
   [...dots.children].forEach((b, k) => b.classList.toggle('on', k === i));
   isl.forEach((n, k) => { n.classList.toggle('on', k === i); n.classList.toggle('done', k < i); });
@@ -90,6 +91,7 @@ wimg.addEventListener('animationend', e => { if (e.animationName === 'jump') wim
 const frame = () => {
   const total = sec.offsetHeight - innerHeight, r = sec.getBoundingClientRect();
   const raw = window.__raw ?? Math.min(Math.max(-r.top / total, 0), 1) * (N - 1);
+  card.classList.toggle('away', r.top > 1);   // the job card shows only once the journey fills the screen
   const i = Math.min(Math.floor(raw), N - 2), f = raw - i;
   let g = Math.min(Math.max((f - .25) / .5, 0), 1); g = g * g * (3 - 2 * g);
   segs.forEach((s, k) => {
