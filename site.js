@@ -105,7 +105,7 @@ const frame = () => {
   if (was && !mv && !reduce) land(g >= 1 ? i + 1 : i);
   was = mv;
   const wide = innerWidth > 900, sc = Math.min(Math.max(innerWidth / (wide ? 2000 : 1300), .38), .85);
-  const tx = innerWidth * (wide ? .64 : .5) - p.x * sc, ty = innerHeight * (wide ? .5 : .34) - p.y * sc;
+  const tx = innerWidth * (wide ? .64 : .5) - p.x * sc, ty = innerHeight * (wide ? .44 : .3) - p.y * sc;
   if (!cam || reduce) cam = { x: tx, y: ty, s: sc };
   else { cam.x += (tx - cam.x) * .12; cam.y += (ty - cam.y) * .12; cam.s += (sc - cam.s) * .12; }
   world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
