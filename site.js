@@ -39,6 +39,26 @@ const ISL = 620;
 const world = document.getElementById('world'), road = document.getElementById('road');
 const sec = document.getElementById('journey'), card = document.getElementById('card'), dots = document.getElementById('dots');
 const walker = document.getElementById('walker'), wimg = walker.firstElementChild;
+const drop = document.getElementById('drop'), heroPic = document.getElementById('frame');
+let away = null;
+/* between the hero and the journey the avatar falls from the hero picture onto the first island */
+const fall = r => {
+  const now = r.top > 1;
+  if (away === true && !now && !reduce) land(0);
+  away = now;
+  walker.style.opacity = now && !reduce ? 0 : '';
+  const t = Math.min(Math.max(1 - r.top / innerHeight, 0), 1);
+  if (!now || reduce || t <= 0) { drop.style.opacity = 0; return; }
+  const a = heroPic.getBoundingClientRect(), b = walker.getBoundingClientRect();
+  const e = t * t * (3 - 2 * t), g = t * t;               // sideways: smooth; down: accelerating like a fall
+  const w0 = b.width * .55, h0 = b.height * .55;
+  const x0 = a.left + a.width * .5 - w0 / 2, y0 = a.top + a.height * .25 - h0 / 2;
+  const w = w0 + (b.width - w0) * e, h = h0 + (b.height - h0) * e;
+  const x = x0 + (b.left - x0) * e, y = y0 + (b.top - y0) * g - Math.sin(Math.PI * Math.min(t * 1.6, 1)) * 70;   // a small hop off the desk first
+  drop.style.opacity = 1;
+  drop.style.width = w + 'px'; drop.style.height = h + 'px';
+  drop.style.transform = `translate(${x}px,${y}px) rotate(${(Math.sin(t * Math.PI * 3) * 14 * (1 - t)).toFixed(2)}deg)`;
+};
 
 world.insertAdjacentHTML('afterbegin', P.map(([x, y], i) =>
   `<img class="isl" id="isl${i}" src="assets/island-${i + 1}.webp" alt="" width="${ISL}" height="${ISL}" style="left:${x - ISL / 2}px;top:${y - ISL * .6}px;animation-delay:${-i * 1.3}s">`).join(''));
@@ -112,6 +132,7 @@ const frame = () => {
   if (!cam || reduce) cam = { x: tx, y: ty, s: sc };
   else { cam.x += (tx - cam.x) * .12; cam.y += (ty - cam.y) * .12; cam.s += (sc - cam.s) * .12; }
   world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
+  fall(r);
   cloudsEl.style.transform = `translate3d(${(-8 * raw / (N - 1)).toFixed(3)}%,0,0)`;   // parallax without restyling the whole page
   const a = g < .5 ? i : i + 1;
   if (a !== cur) { cur = a; fill(a); }

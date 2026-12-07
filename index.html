@@ -71,6 +71,7 @@ nav a:hover{border-color:var(--cy)}
 .glow2{fill:none;stroke:var(--cy);stroke-opacity:.22;stroke-width:28;stroke-linecap:round}
 .pad{fill:#0a0b24;stroke:#ffffff88;stroke-width:6;transition:.4s}
 .pad.on{stroke:var(--cy);fill:#22e6ff44;stroke-width:8}
+#drop{position:fixed;left:0;top:0;z-index:6;opacity:0;pointer-events:none;will-change:transform;transform-origin:50% 90%}
 #walker{position:absolute;left:0;top:0;z-index:5;will-change:transform}
 /* the img carries flip + jump so squash/stretch pivots on the feet */
 #walker img{height:230px;width:auto;max-width:none;transform-origin:50% 96%}
@@ -221,6 +222,7 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
   <div class="cta"><a class="btn" href="https://www.linkedin.com/in/nedim-memisevic/">LinkedIn</a><a class="btn" href="https://github.com/nmemisevic1">GitHub</a><a class="btn" href="Nedim_Memisevic_Resume.pdf">Download CV</a></div></div>
 </section>
 <footer><span>© 2026 Nedim Memišević</span></footer>
+<img id="drop" src="assets/walker.webp" alt="" width="400" height="600" aria-hidden="true">
 <script src="site.js"></script>
 </body>
 </html>
