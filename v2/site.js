@@ -1,6 +1,6 @@
 {
 /* Cloudflare Worker that relays to Slack (see /worker). Empty = form shows a fallback, visits aren't logged. */
-const API = '';
+const API = 'https://nedim-site-api.nmemisevic1.workers.dev';
 const S = {
   stages: [
     { when: '2016 – 2020', org: 'Faculty of Electrical Engineering', role: 'BSc, Computer Science · Sarajevo',

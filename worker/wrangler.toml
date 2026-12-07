@@ -1,6 +1,8 @@
 name = "nedim-site-api"
 main = "src/index.js"
 compatibility_date = "2026-05-01"
+workers_dev = true
+preview_urls = false
 
 [vars]
 # Pages allowed to call this API (comma-separated). Add a custom domain here if you get one.
@@ -8,8 +10,8 @@ ALLOWED_ORIGINS = "https://nmemisevic1.github.io,http://localhost:8765"
 
 # Visit counter. Create it with `npx wrangler kv namespace create VISITS` and paste the id below.
 # Without it the worker still works; Slack messages just have no visit number.
-# [[kv_namespaces]]
-# binding = "VISITS"
-# id = ""
+[[kv_namespaces]]
+binding = "VISITS"
+id = "58e258cf91ab4baaad208bb6fde335c7"
 
 # Secret (never commit it): npx wrangler secret put SLACK_WEBHOOK
