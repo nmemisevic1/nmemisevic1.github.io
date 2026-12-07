@@ -64,6 +64,30 @@ dots.innerHTML = S.stages.map((s, i) => `<button type="button" data-i="${i}" ari
 const goto = i => { const t = sec.offsetHeight - innerHeight; scrollTo({ top: sec.offsetTop + t * i / (N - 1) + 2, behavior: reduce ? 'auto' : 'smooth' }); };
 dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) goto(+b.dataset.i); });
 
+/* sideways input also walks the path: swipe left/right on phones, horizontal trackpad scroll, arrow keys.
+   Vertical scrolling keeps working as before. */
+const stage = sec.querySelector('.stage'), hint = document.getElementById('swipe');
+const inJourney = () => { const r = sec.getBoundingClientRect(); return r.top <= 1 && r.bottom >= innerHeight - 1; };
+const step = d => { const n = Math.min(Math.max(cur + d, 0), N - 1); if (n !== cur) goto(n); hint?.classList.add('gone'); };
+let tx0 = 0, ty0 = 0, tt = 0;
+stage.addEventListener('touchstart', e => { const t = e.touches[0]; tx0 = t.clientX; ty0 = t.clientY; tt = Date.now(); }, { passive: true });
+stage.addEventListener('touchend', e => {
+  const t = e.changedTouches[0], dx = t.clientX - tx0, dy = t.clientY - ty0;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && Date.now() - tt < 900) step(dx < 0 ? 1 : -1);
+}, { passive: true });
+let wx = 0, wt = 0;
+stage.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;     // vertical wheel: let the page scroll normally
+  e.preventDefault();                                          // stop the browser's back/forward swipe
+  const now = Date.now(); if (now - wt > 400) wx = 0; wt = now;
+  wx += e.deltaX;
+  if (Math.abs(wx) > 60) { step(wx > 0 ? 1 : -1); wx = 0; wt = now + 500; }   // one island per gesture
+}, { passive: false });
+addEventListener('keydown', e => {
+  if (!inJourney() || e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+});
+
 const fill = i => {
   const s = S.stages[i];
   const mark = s.logo ? `<img class="mini" src="assets/logo-${s.logo}.webp" alt="${esc(s.org)} logo" width="192" height="192">`
