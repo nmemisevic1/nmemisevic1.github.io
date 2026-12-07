@@ -5,22 +5,22 @@ const S = {
   stages: [
     { when: '2016 – 2020', org: 'Faculty of Electrical Engineering', role: 'BSc, Computer Science · Sarajevo',
       pts: ['Graduated in Computer Science and Informatics.', 'Placed in the top 50 of 1,200 on a Codility challenge and was invited to the ASML Hackathon in Eindhoven (2018).', 'Built a mobile app with AI chatbots at the JP EP BiH power-utility hackathon (2018).'],
-      tech: ['C++', 'Java', 'C#', 'Algorithms'], link: ['etf.unsa.ba', 'https://www.etf.unsa.ba/'] },
+      tech: ['C++', 'Java', 'C#', 'Algorithms'], logo: 'etf', link: ['etf.unsa.ba', 'https://www.etf.unsa.ba/'] },
     { when: '2019 – 2021', org: 'Freelance', role: 'Junior Software Engineer',
       pts: ['Built a React.js e-commerce platform for Mivex Shop with role-based auth, product management and a real-time analytics dashboard.', 'Built a Python football match predictor using web scraping and regression, trained on 10,000+ historical matches.'],
-      tech: ['React', 'Node.js', 'MongoDB', 'Python'], link: ['mivexshop.ba', 'https://mivexshop.ba/'] },
+      tech: ['React', 'Node.js', 'MongoDB', 'Python'], logo: 'verrin', link: ['mivexshop.ba', 'https://mivexshop.ba/'] },
     { when: 'Mar 2021 – Jan 2022', org: 'Lumitic', role: 'Software Engineer · Sarajevo',
       pts: ['Built a pose-detection ML algorithm for real-time human tracking.', 'Cut latency on critical paths by 30% in a real-time C++ Linux app and redesigned the UDP layer to stop packet loss.', 'Built remote management for Jetson TK1 boards and Art-Net control for synchronized LED displays.'],
-      tech: ['C++', 'Computer vision', 'Linux', 'Jetson'], link: ['lumitic.com', 'https://lumitic.com/'] },
+      tech: ['C++', 'Computer vision', 'Linux', 'Jetson'], logo: 'lumitic', link: ['lumitic.com', 'https://lumitic.com/'] },
     { when: 'Jan 2022 – Jun 2024', org: 'Gate21', role: 'Senior Software Engineer · Sarajevo',
       pts: ['Core developer of Maestro Characters, a character-creation tool for Unreal Engine used in production on Gothic Remake and Alone in the Dark.', 'Built its real-time 3D texture-editing engine in C++/Qt with CUDA-accelerated brush, select and Bezier tools.', 'Wrote Maya and Unreal animation plugins, and data pipelines that cut data-prep time by about 60%.'],
-      tech: ['C++', 'Qt', 'CUDA', 'Unreal', 'Python'], link: ['maestrocharacters.com', 'https://maestrocharacters.com/'] },
+      tech: ['C++', 'Qt', 'CUDA', 'Unreal', 'Python'], mono: 'G21', link: ['maestrocharacters.com', 'https://maestrocharacters.com/'] },
     { when: 'Jun – Nov 2024', org: 'Freelance', role: 'AI Engineer',
       pts: ['Built a React app with LLM agents that parses SBC documents into structured data, deployed on-premise for the client.', 'Replaced UI filters with LLM conversational search that turns natural language into MongoDB queries.', 'Built an AI video pipeline with LLM-written scripts and TTS voiceover.'],
-      tech: ['LLMs', 'React', 'MongoDB', 'TTS'] },
+      tech: ['LLMs', 'React', 'MongoDB', 'TTS'], logo: 'verrin' },
     { when: 'Nov 2024 – now', org: 'Fyberloom', role: 'Machine Learning Engineer',
       pts: ['Designs chained multi-agent workflows in LangGraph with memory and retrieval for document processing.', 'Builds production MCP servers with FastMCP, RAG pipelines on open-source LLMs, and WhatsApp/Telegram agents.', 'Built an NER pipeline (UniversalNER, GliNER, Memgraph) with 90%+ multilingual entity disambiguation, deployed on Kubernetes.'],
-      tech: ['LangGraph', 'MCP', 'RAG', 'Qdrant', 'Kubernetes'], link: ['fyberloom.ai', 'https://www.fyberloom.ai/'] }
+      tech: ['LangGraph', 'MCP', 'RAG', 'Qdrant', 'Kubernetes'], logo: 'fyberloom', link: ['fyberloom.ai', 'https://www.fyberloom.ai/'] }
   ],
   projects: [
     { t: 'Tennis match predictor', d: 'Scrapes live tennis data daily, retrains its model and serves predictions automatically.', tech: ['Python', 'ML', 'Scraping'] },
@@ -65,7 +65,9 @@ dots.addEventListener('click', e => { const b = e.target.closest('button'); if (
 
 const fill = i => {
   const s = S.stages[i];
-  card.innerHTML = `<div class="ch"><img class="mini" src="assets/avatar-face.webp" alt=""><div><h3>${esc(s.org)}</h3><div class="when">${esc(s.when)}</div><span class="role">${esc(s.role)}</span></div></div>
+  const mark = s.logo ? `<img class="mini" src="assets/logo-${s.logo}.webp" alt="${esc(s.org)} logo" width="192" height="192">`
+    : `<span class="mini mono" aria-hidden="true">${esc(s.mono || s.org[0])}</span>`;
+  card.innerHTML = `<div class="ch">${mark}<div><h3>${esc(s.org)}</h3><div class="when">${esc(s.when)}</div><span class="role">${esc(s.role)}</span></div></div>
     <img class="thumb" src="assets/job-${i + 1}.webp" alt="" width="960" height="540">
     <ul class="pts">${s.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${chips(s.tech)}
     ${s.link ? `<a class="lnk" href="${esc(s.link[1])}" target="_blank" rel="noopener">${esc(s.link[0])} ↗</a>` : ''}`;
