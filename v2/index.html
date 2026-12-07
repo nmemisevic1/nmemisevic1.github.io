@@ -105,7 +105,21 @@ nav a:hover{border-color:var(--cy)}
 .wrap{max-width:1320px;margin:0 auto}
 .band h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:10px}
 .lead{color:var(--mute);margin:0 0 40px;max-width:52ch;font-size:18px}
-#proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;max-width:1000px}
+#proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+/* "under construction" cards: Nedim in a hard hat drifting in space, tools floating off, caution tape across */
+.build{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 18%,#cff,transparent),radial-gradient(1px 1px at 88% 62%,#fff,transparent),radial-gradient(1px 1px at 55% 12%,#fcf,transparent),radial-gradient(60% 70% at 50% 45%,#2a1f6a,#0d0f33)}
+.astro{position:absolute;left:38%;top:4%;height:96%;aspect-ratio:2/3;rotate:-14deg;animation:drift 7s ease-in-out infinite}
+.astro img{width:100%;height:100%;filter:drop-shadow(0 0 14px #22e6ff55)}
+.hat{position:absolute;left:35.5%;top:-.6%;width:32%;rotate:6deg}
+@keyframes drift{50%{translate:6px -10px;rotate:-6deg}}
+.tool{position:absolute;filter:drop-shadow(0 0 6px #22e6ff66)}
+.t1{width:34px;left:14%;top:20%;animation:spin 9s linear infinite}
+.t2{width:16px;left:76%;top:16%;animation:spin 6s linear infinite reverse}
+.t3{width:12px;left:24%;top:62%;animation:spin 7s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.tape{position:absolute;left:-8%;right:-8%;bottom:12%;height:30px;rotate:-5deg;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#ffc21a 0 16px,#15152b 16px 32px);box-shadow:0 4px 14px #0008}
+.tape span{background:#ffc21a;color:#15152b;font:700 13px Outfit;letter-spacing:.06em;text-transform:uppercase;padding:2px 12px;border-radius:4px}
+.soon .pt p{font-style:italic}
 .pc{overflow:hidden;transition:transform .3s,box-shadow .3s}
 .pc:hover{transform:translateY(-6px);box-shadow:0 0 0 1px #22e6ff77,0 20px 50px #ff2bd633}
 .pc .thumb{border-radius:0;margin:0}

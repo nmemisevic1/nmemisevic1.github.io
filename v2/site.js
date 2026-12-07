@@ -24,7 +24,12 @@ const S = {
   ],
   projects: [
     { t: 'Tennis match predictor', d: 'Scrapes live tennis data daily, retrains its model and serves predictions automatically.', tech: ['Python', 'ML', 'Scraping'] },
-    { t: 'Betting whisperer', d: 'Football predictions from crawled league data and logistic regression; it called 18 of 20 test games.', tech: ['C#', 'Python', 'ML'] }
+    { t: 'Betting whisperer', d: 'Football predictions from crawled league data and logistic regression; it called 18 of 20 test games.', tech: ['C#', 'Python', 'ML'] },
+    /* under construction: shown with the floating builder instead of a screenshot */
+    { t: 'KENO lottery analyzer', soon: 'Still calculating the odds that this page gets finished. Current estimate: very likely.', tech: ['C++'] },
+    { t: 'Quizzy', soon: 'Quiz time: when will this page be done? A) soon B) very soon C) all of the above.', tech: ['Java', 'Firebase'] },
+    { t: 'Secret Santa', soon: 'Wrapped, labelled, not opened yet. No peeking until it’s ready.', tech: ['React', 'Firebase'] },
+    { t: 'ETF Administration System', soon: 'The paperwork for this one is still in review. Some things never change.', tech: ['React', 'Node.js'] }
   ]
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -109,8 +114,16 @@ const ask = () => { if (!last) { last = 1; requestAnimationFrame(frame); } };
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
 last = 1; frame();
 
-document.getElementById('proj').innerHTML = S.projects.map((p, i) =>
-  `<article class="pc glass"><img class="thumb" src="assets/proj-${i + 1}.webp" alt="" loading="lazy" width="960" height="540"><div class="pt"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${chips(p.tech)}</div></article>`).join('');
+const HAT = '<svg class="hat" viewBox="0 0 100 62" aria-hidden="true"><path d="M13 46C13 20 30 7 50 7s37 13 37 39z" fill="#ffc21a"/><path d="M45 6h10v40H45z" fill="#ffe27a"/><path d="M24 22c5-7 12-10 18-11" stroke="#fff6" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="2" y="43" width="96" height="11" rx="5.5" fill="#e9a400"/></svg>';
+const WRENCH = '<svg class="tool t1" viewBox="0 0 40 40" aria-hidden="true"><path d="M27 4a9 9 0 0 0-8 12L5 30a3.5 3.5 0 0 0 5 5l14-14a9 9 0 0 0 12-8l-6 3-4-1-1-4z" fill="#c9d2f5"/></svg>';
+const BOLT = c => `<svg class="tool ${c}" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h10l5 8-5 8H5L0 10z" fill="#8f9ac9"/><circle cx="10" cy="10" r="3.5" fill="#0d0f33"/></svg>`;
+const BUILD = `<div class="build" role="img" aria-label="Cartoon Nedim in a hard hat floating in space: details coming soon">
+  ${WRENCH}${BOLT('t2')}${BOLT('t3')}
+  <div class="astro"><img src="assets/walker.webp" alt="" loading="lazy" width="400" height="600">${HAT}</div>
+  <div class="tape"><span>🚧 Details coming soon 🚧</span></div></div>`;
+document.getElementById('proj').innerHTML = S.projects.map((p, i) => p.soon
+  ? `<article class="pc glass soon">${BUILD}<div class="pt"><h3>${esc(p.t)}</h3><p>${esc(p.soon)}</p>${chips(p.tech)}</div></article>`
+  : `<article class="pc glass"><img class="thumb" src="assets/proj-${i + 1}.webp" alt="" loading="lazy" width="960" height="540"><div class="pt"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${chips(p.tech)}</div></article>`).join('');
 
 /* hero parallax on the avatar frame */
 const fr = document.getElementById('frame');
