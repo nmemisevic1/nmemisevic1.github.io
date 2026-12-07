@@ -4,7 +4,7 @@ const API = '';
 const S = {
   stages: [
     { when: '2016 – 2020', org: 'Faculty of Electrical Engineering', role: 'BSc, Computer Science · Sarajevo',
-      pts: ['Graduated in Computer Science and Informatics.', 'Placed in the top 50 of 1,200 on a Codility challenge and was invited to the ASML Hackathon in Eindhoven (2018).', 'Built a mobile app with AI chatbots at the JP EP BiH power-utility hackathon (2018).'],
+      pts: ['Graduated in Computer Science and Informatics.', 'Placed in the top 50 of 1,200 on a Codility challenge and attended the ASML Hackathon in Eindhoven (2018), winning second place.', 'Attended numerous local hackathons.'],
       tech: ['C++', 'Java', 'C#', 'Algorithms'], logo: 'etf', link: ['etf.unsa.ba', 'https://www.etf.unsa.ba/'] },
     { when: '2019 – 2021', org: 'Freelance', role: 'Junior Software Engineer',
       pts: ['Built a React.js e-commerce platform for Mivex Shop with role-based auth, product management and a real-time analytics dashboard.', 'Built a Python football match predictor using web scraping and regression, trained on 10,000+ historical matches.'],
@@ -15,20 +15,16 @@ const S = {
     { when: 'Jan 2022 – Jun 2024', org: 'Gate21', role: 'Senior Software Engineer · Sarajevo',
       pts: ['Core developer of Maestro Characters, a character-creation tool for Unreal Engine used in production on Gothic Remake and Alone in the Dark.', 'Built its real-time 3D texture-editing engine in C++/Qt with CUDA-accelerated brush, select and Bezier tools.', 'Wrote Maya and Unreal animation plugins, and data pipelines that cut data-prep time by about 60%.'],
       tech: ['C++', 'Qt', 'CUDA', 'Unreal', 'Python'], logo: 'gate21', link: ['maestrocharacters.com', 'https://maestrocharacters.com/'] },
-    { when: 'Jun – Nov 2024', org: 'Freelance', role: 'AI Engineer',
+    { when: 'Jun – Nov 2024', org: 'Verrin.ai', role: 'AI Engineer',
       pts: ['Built a React app with LLM agents that parses SBC documents into structured data, deployed on-premise for the client.', 'Replaced UI filters with LLM conversational search that turns natural language into MongoDB queries.', 'Built an AI video pipeline with LLM-written scripts and TTS voiceover.'],
-      tech: ['LLMs', 'React', 'MongoDB', 'TTS'], logo: 'verrin' },
+      tech: ['LLMs', 'React', 'MongoDB', 'TTS'], logo: 'verrin', link: ['verrin.ai', 'https://verrin.ai/'] },
     { when: 'Nov 2024 – now', org: 'Fyberloom', role: 'Machine Learning Engineer',
       pts: ['Designs chained multi-agent workflows in LangGraph with memory and retrieval for document processing.', 'Builds production MCP servers with FastMCP, RAG pipelines on open-source LLMs, and WhatsApp/Telegram agents.', 'Built an NER pipeline (UniversalNER, GliNER, Memgraph) with 90%+ multilingual entity disambiguation, deployed on Kubernetes.'],
       tech: ['LangGraph', 'MCP', 'RAG', 'Qdrant', 'Kubernetes'], logo: 'fyberloom', link: ['fyberloom.ai', 'https://www.fyberloom.ai/'] }
   ],
   projects: [
     { t: 'Tennis match predictor', d: 'Scrapes live tennis data daily, retrains its model and serves predictions automatically.', tech: ['Python', 'ML', 'Scraping'] },
-    { t: 'Betting whisperer', d: 'Football predictions from crawled league data and logistic regression; it called 18 of 20 test games.', tech: ['C#', 'Python', 'ML'] },
-    { t: 'KENO lottery analyzer', d: 'Statistics over billions of number combinations in seconds, for a client in Croatia.', tech: ['C++'] },
-    { t: 'Quizzy', d: 'Android quiz app with categories and real-time rankings that works online and offline.', tech: ['Java', 'Firebase'] },
-    { t: 'Secret Santa', d: 'Web app for building gift lists and drawing pairs.', tech: ['React', 'Firebase'] },
-    { t: 'ETF Administration System', d: 'Team-built web app for faculty administration.', tech: ['React', 'Node.js'] }
+    { t: 'Betting whisperer', d: 'Football predictions from crawled league data and logistic regression; it called 18 of 20 test games.', tech: ['C#', 'Python', 'ML'] }
   ]
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -36,7 +36,9 @@ nav a:hover{border-color:var(--cy)}
 .hero .in{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(46px,6.4vw,92px);letter-spacing:-.01em}
 .ttl{font:600 clamp(19px,2.1vw,28px) Outfit;color:var(--cy);margin:10px 0 14px}
-.hero p{color:#cfd3f2;font-size:18px;max-width:40ch;margin:0 0 30px}
+.hero p{color:#cfd3f2;font-size:18px;max-width:44ch;margin:0 0 30px}
+.hi{font:600 clamp(18px,1.8vw,22px) Outfit;color:#dfe3ff;margin-bottom:6px}.hi span{display:inline-block;transform-origin:70% 80%;animation:wave 2.4s ease-in-out 1s 2}
+@keyframes wave{0%,60%,100%{rotate:0deg}10%,30%{rotate:16deg}20%,40%{rotate:-8deg}}
 #frame{position:relative;border-radius:28px;padding:4px;background:linear-gradient(135deg,var(--mg),#7a5cff 45%,var(--cy));box-shadow:0 0 40px #ff2bd655,0 0 70px #22e6ff33;transition:transform .3s ease-out}
 #frame img{border-radius:24px;width:100%;aspect-ratio:3/2;object-fit:cover}
 .peek{position:relative;flex:none;height:clamp(230px,28vw,380px);margin:auto calc(-1*max(4vw,16px)) 0;padding-top:clamp(10px,3vw,40px);pointer-events:none}
@@ -103,7 +105,7 @@ nav a:hover{border-color:var(--cy)}
 .wrap{max-width:1320px;margin:0 auto}
 .band h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:10px}
 .lead{color:var(--mute);margin:0 0 40px;max-width:52ch;font-size:18px}
-#proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+#proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;max-width:1000px}
 .pc{overflow:hidden;transition:transform .3s,box-shadow .3s}
 .pc:hover{transform:translateY(-6px);box-shadow:0 0 0 1px #22e6ff77,0 20px 50px #ff2bd633}
 .pc .thumb{border-radius:0;margin:0}
@@ -142,9 +144,10 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
 <header class="hero">
   <div class="in">
     <div>
+      <div class="hi"><span aria-hidden="true">👋</span> Hi, I'm</div>
       <h1>Nedim Memišević</h1>
       <div class="ttl">Senior AI / ML Engineer · Sarajevo</div>
-      <p>I build LLM agents, RAG pipelines and MCP servers. Before that, real-time C++ tools used on AAA games.</p>
+      <p>I build AI that does real work: multi-agent systems, RAG pipelines and WhatsApp bots that people actually talk to. I came to it from the other side of computing, writing real-time C++ and CUDA for 3D tools used on <i>Gothic Remake</i> and <i>Alone in the Dark</i>. These days I help LLMs make sense of messy documents, and I still love a good hackathon.</p>
       <div class="cta"><a class="btn p" href="#journey">Start the journey</a><a class="btn" href="Nedim_Memisevic_Resume.pdf">Download CV</a></div>
     </div>
     <div id="frame"><img src="assets/avatar.webp" alt="Cartoon 3D Nedim at his desk, chin on hand, with a floating-island map on his monitor" width="1400" height="933"></div>
@@ -173,7 +176,7 @@ footer{padding:24px max(4vw,16px);color:var(--mute);font-size:14px;display:flex;
 </section>
 
 <section class="band" id="projects">
-  <div class="wrap"><h2>Side quests</h2><p class="lead">Things I built on my own time, mostly prediction models and apps.</p><div id="proj"></div></div>
+  <div class="wrap"><h2>Side quests</h2><p class="lead">Things I built on my own time. Mostly, teaching models to predict sports.</p><div id="proj"></div></div>
 </section>
 
 <section class="band contact" id="contact">
